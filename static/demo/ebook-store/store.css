@@ -1,0 +1,25 @@
+/* Paisa Stack ebook-store DEMO styles (matches main site palette) */
+:root{--bg:#FFFFFF;--soft:#FBFAF7;--surface:#F5F4EF;--border:rgba(18,32,61,.12);--ink:#12203D;--dim:#5B6472;--amber:#A8781E;--teal:#1F8F73;--teal-soft:rgba(31,143,115,.10);--rose:#C6432F;--navy:#0E1B33;--gold:#D4AF5A;--display:'Fraunces',serif;--sans:'Inter','Noto Sans Gujarati','Noto Sans Devanagari',sans-serif;--mono:'JetBrains Mono',monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--soft);color:var(--ink);font:400 16px/1.6 var(--sans)}
+a{color:var(--teal)}
+.demo-bar{background:var(--rose);color:#fff;text-align:center;font:600 13px var(--sans);padding:8px 14px}
+.nav{background:#fff;border-bottom:1px solid var(--border)}
+.nav-in{max-width:980px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:10px}
+.logo{width:28px;height:28px;border-radius:8px;background:var(--ink);color:var(--gold);display:grid;place-items:center;font:700 15px var(--mono)}
+.brand{font:700 18px var(--display);color:var(--ink);text-decoration:none;display:flex;gap:8px;align-items:center}
+.wrap{max-width:980px;margin:0 auto;padding:28px 20px 60px}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.2}
+.card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:22px}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--ink);color:#fff;font:600 16px var(--sans);padding:14px 22px;border-radius:10px;text-decoration:none;text-align:center}
+.btn.gold{background:var(--gold);color:var(--navy)}
+.btn.block{display:block;width:100%}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.muted{color:var(--dim)}
+.small{font-size:13px}
+label.f{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+input.f{width:100%;font:16px var(--sans);padding:12px 14px;border:1px solid rgba(18,32,61,.25);border-radius:9px}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 20px;padding:0;list-style:none;font:600 12px var(--mono)}
+.steps li{padding:5px 10px;border-radius:999px;border:1px solid var(--border);color:var(--dim);background:#fff}
+.steps li.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.steps li.done{background:var(--teal-soft);color:var(--teal);border-color:var(--teal)}

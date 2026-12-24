@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>DEMO · Family Cyber Kavach ebook | Paisa Stack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Gujarati:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="store.css">
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.cover{aspect-ratio:3/4;border-radius:16px;background:linear-gradient(160deg,#0E1B33,#1F3A5F);color:#fff;padding:28px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 18px 40px rgba(14,27,51,.25)}
+.cover .t{font:800 40px/1.1 var(--sans)}
+.cover .t em{font-style:normal;color:var(--gold)}
+.cover .s{font:500 13px var(--mono);color:#9FB0CC;letter-spacing:.06em;text-transform:uppercase}
+.price{font:700 36px var(--display);margin:14px 0 4px}
+.price s{font-size:20px;color:var(--dim);font-weight:500;margin-left:8px}
+.langs{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin-top:8px}
+.langs button{font:600 15px var(--sans);border:1.5px solid var(--border);background:#fff;border-radius:10px;padding:12px 6px;cursor:pointer}
+.langs button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.langs small{display:block;font-weight:500;font-size:11px;opacity:.7}
+ul.pts{padding-left:20px;margin:14px 0}
+.note{background:var(--teal-soft);border-left:4px solid var(--teal);padding:10px 14px;border-radius:8px;font-size:14px;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="demo-bar">DEMO page · no real payment · not visible on Google</div>
+<header class="nav"><div class="nav-in"><a class="brand" href="/"><span class="logo">₹</span>Paisa Stack</a></div></header>
+<main class="wrap">
+  <ol class="steps"><li class="on">1 · Choose</li><li>2 · Pay</li><li>3 · Read</li></ol>
+  <div class="grid">
+    <div class="cover" id="cover">
+      <div class="s" id="cv-s">Paisa Stack · Ebook</div>
+      <div class="t" id="cv-t">ફેમિલી સાયબર <em>કવચ</em></div>
+      <div class="s" id="cv-b">WhatsApp · Email · Bank · UPI · Phone</div>
+    </div>
+    <div class="card">
+      <h1 style="font-size:30px">Family Cyber Kavach</h1>
+      <p class="muted">Step-by-step safety handbook for Indian families: lock WhatsApp, Gmail, bank and UPI, spot scams with a quiz, and an emergency “I got scammed” guide. Interactive ebook that opens on any phone.</p>
+      <label class="f">1. Choose your language</label>
+      <div class="langs" id="langs" role="group" aria-label="Language">
+        <button type="button" data-l="gu" aria-pressed="true">ગુજરાતી<small>Gujarati</small></button>
+        <button type="button" data-l="hi" aria-pressed="false">हिंदी<small>Hindi</small></button>
+        <button type="button" data-l="hinglish" aria-pressed="false">Hinglish<small>Hindi in English letters</small></button>
+        <button type="button" data-l="mr" aria-pressed="false">मराठी<small>Marathi</small></button>
+        <button type="button" data-l="ta" aria-pressed="false">தமிழ்<small>Tamil</small></button>
+        <button type="button" data-l="en" aria-pressed="false">English<small>English</small></button>
+      </div>
+      <div class="price">₹99 <s>₹199</s></div>
+      <div class="muted small">Price is a placeholder for the demo.</div>
+      <ul class="pts">
+        <li>8 chapters, about 60 tick-as-you-go steps</li>
+        <li>Parent mode with big letters</li>
+        <li>Your name and order number printed on your copy</li>
+        <li>Free updates</li>
+      </ul>
+      <form id="f" action="checkout.html" method="get">
+        <input type="hidden" name="lang" id="lang" value="gu">
+        <label class="f" for="name">2. Your name (printed on your ebook)</label>
+        <input class="f" id="name" name="name" required placeholder="e.g. Rakesh Patel" maxlength="40">
+        <label class="f" for="email">Email (we send the reading link here)</label>
+        <input class="f" id="email" name="email" type="email" required placeholder="you@example.com">
+        <p style="margin-top:18px"><button class="btn gold block" type="submit">Buy now · ₹99</button></p>
+      </form>
+      <div class="note">On the real site, this button would open <b>Razorpay</b> checkout (UPI, cards, net-banking). Here it goes to a pretend payment screen.</div>
+    </div>
+  </div>
+</main>
+<script>
+var T={gu:['ફેમિલી સાયબર <em>કવચ</em>','Gujarati edition'],hi:['फैमिली साइबर <em>कवच</em>','Hindi edition'],hinglish:['Family Cyber <em>Kavach</em>','Hinglish edition'],mr:['फॅमिली सायबर <em>कवच</em>','Marathi edition'],ta:['ஃபேமிலி சைபர் <em>கவசம்</em>','Tamil edition'],en:['Family Cyber <em>Kavach</em>','English edition']};
+document.querySelectorAll('#langs button').forEach(function(b){b.onclick=function(){
+  document.querySelectorAll('#langs button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
+  var l=b.dataset.l;document.getElementById('lang').value=l;
+  document.getElementById('cv-t').innerHTML=T[l][0];document.getElementById('cv-s').textContent='Paisa Stack · '+T[l][1];
+}});
+</script>
+</body>
+</html>

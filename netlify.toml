@@ -22,3 +22,24 @@
   from = "/freebies"
   to = "/business-guides/"
   status = 301
+
+# --- Demo pages: never indexed by search engines ---
+[[headers]]
+  for = "/demo/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+# --- Paid ebook delivery (Razorpay -> signed private reader link) ---
+# Functions live in netlify/functions. The full ebooks live in /ebooks-private,
+# which is NOT copied into the public site: only the reader function can read them,
+# and only for a buyer with a valid signed link.
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+  included_files = ["ebooks-private/*.html"]
+
+[[headers]]
+  for = "/store/thank-you/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Referrer-Policy = "no-referrer"
