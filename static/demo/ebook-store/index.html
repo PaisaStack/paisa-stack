@@ -43,6 +43,7 @@ ul.pts{padding-left:20px;margin:14px 0}
       <div class="langs" id="langs" role="group" aria-label="Language">
         <button type="button" data-l="gu" aria-pressed="true">ગુજરાતી<small>Gujarati</small></button>
         <button type="button" data-l="hi" aria-pressed="false">हिंदी<small>Hindi</small></button>
+        <button type="button" data-l="hinglish" aria-pressed="false">Hinglish<small>Hindi in English letters</small></button>
         <button type="button" data-l="mr" aria-pressed="false">मराठी<small>Marathi</small></button>
         <button type="button" data-l="ta" aria-pressed="false">தமிழ்<small>Tamil</small></button>
         <button type="button" data-l="en" aria-pressed="false">English<small>English</small></button>
@@ -68,7 +69,7 @@ ul.pts{padding-left:20px;margin:14px 0}
   </div>
 </main>
 <script>
-var T={gu:['ફેમિલી સાયબર <em>કવચ</em>','Gujarati edition'],hi:['फैमिली साइबर <em>कवच</em>','Hindi edition'],mr:['फॅमिली सायबर <em>कवच</em>','Marathi edition'],ta:['ஃபேமிலி சைபர் <em>கவசம்</em>','Tamil edition'],en:['Family Cyber <em>Kavach</em>','English edition']};
+var T={gu:['ફેમિલી સાયબર <em>કવચ</em>','Gujarati edition'],hi:['फैमिली साइबर <em>कवच</em>','Hindi edition'],hinglish:['Family Cyber <em>Kavach</em>','Hinglish edition'],mr:['फॅमिली सायबर <em>कवच</em>','Marathi edition'],ta:['ஃபேமிலி சைபர் <em>கவசம்</em>','Tamil edition'],en:['Family Cyber <em>Kavach</em>','English edition']};
 document.querySelectorAll('#langs button').forEach(function(b){b.onclick=function(){
   document.querySelectorAll('#langs button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
   var l=b.dataset.l;document.getElementById('lang').value=l;
