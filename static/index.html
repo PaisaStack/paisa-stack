@@ -747,7 +747,39 @@
   }
   .cat-viewall:hover{ background:var(--gold-soft); }
 
+  /* ---- featured paid ebook: Family Cyber Kavach ---- */
+  .nav-new{display:inline-flex; align-items:center; gap:6px;}
+  .nav-new-tag{font:700 0.62rem var(--mono); letter-spacing:.04em; text-transform:uppercase; background:var(--rose); color:#fff; border-radius:999px; padding:2px 7px;}
+  .kavach{background:var(--navy-deep); color:#fff;}
+  .kavach .kavach-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:40px; align-items:center;}
+  .kavach .kicker{background:none; border:0; padding:0;}
+  .kavach .kicker .seg{color:var(--gold);}
+  .kavach h2{font-family:var(--display); font-size:clamp(1.7rem,3.4vw,2.4rem); line-height:1.15; margin:10px 0 12px; color:#fff;}
+  .kavach h2 .hl{color:var(--gold);}
+  .kavach p.lede{color:#C9D3E3; font-size:1.02rem; line-height:1.6; margin:0 0 16px;}
+  .kavach ul.kv-points{list-style:none; padding:0; margin:0 0 18px; display:grid; gap:8px;}
+  .kavach ul.kv-points li{display:flex; gap:10px; align-items:flex-start; color:#E4EAF3; font-size:0.95rem;}
+  .kavach ul.kv-points li::before{content:"✓"; color:var(--gold); font-weight:800;}
+  .kavach .kv-langs{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 22px;}
+  .kavach .kv-langs span{border:1px solid rgba(255,255,255,0.25); border-radius:999px; padding:4px 12px; font-size:0.85rem;}
+  .kavach .kv-cta{display:flex; flex-wrap:wrap; gap:12px; align-items:center;}
+  .kavach .btn.primary{background:var(--gold); color:#1A1204; border-color:var(--gold);}
+  .kavach .btn.primary:hover{background:#e2c179;}
+  .kavach .kv-price{font:700 1.5rem var(--display); color:#fff;}
+  .kavach .kv-price small{display:block; font:500 0.75rem var(--sans); color:var(--gold-dim);}
+  .kavach .kv-card{background:linear-gradient(160deg,#152645,#0E1B33); border:1px solid rgba(212,175,90,0.4); border-radius:16px; padding:26px; box-shadow:0 18px 40px rgba(0,0,0,0.35); transform:rotate(-2deg);}
+  .kavach .kv-card .shield{font-size:2.6rem; line-height:1;}
+  .kavach .kv-card h3{font-family:var(--display); font-size:1.6rem; margin:12px 0 4px; color:#fff;}
+  .kavach .kv-card .sub{color:var(--gold); font:600 0.8rem var(--mono); letter-spacing:.05em; text-transform:uppercase;}
+  .kavach .kv-card ol{margin:16px 0 0; padding-left:20px; color:#C9D3E3; font-size:0.9rem; display:grid; gap:4px;}
+  @media (max-width:860px){ .kavach .kavach-grid{grid-template-columns:1fr;} .kavach .kv-card{transform:none;} }
 </style>
+<div class="announce-bar" id="announceBar">
+  <span class="flag">🛡️</span>
+  New ebook: Family Cyber Kavach, in 6 languages. Protect your family from digital arrest, UPI and OTP scams for ₹199. <a href="/store/family-cyber-kavach/">See what's inside →</a>
+  <button class="announce-close" id="announceClose" aria-label="Dismiss announcement">✕</button>
+</div>
+
 <header>
   <div class="wrap nav">
     <div class="brand"><span class="mark">₹</span>Paisa Stack</div>
@@ -783,6 +815,7 @@
       <div class="nav-item">
         <button class="nav-trigger" type="button">Ebooks<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
         <div class="dropdown-panel wide">
+          <a class="dd-link nav-new" href="/store/family-cyber-kavach/">Family Cyber Kavach · ₹199<span class="nav-new-tag">New</span></a>
           <a class="dd-link" href="ebooks.html">01. The First Payslip Playbook</a>
           <a class="dd-link" href="ebooks.html">02. Old vs New Regime, Decided</a>
           <a class="dd-link" href="ebooks.html">03. Where Every Rupee Should Go</a>
@@ -939,6 +972,45 @@
   </div>
 </div>
 </div>
+
+<!-- FEATURED: Family Cyber Kavach (paid ebook) -->
+<section class="block kavach" id="cyber-kavach">
+  <div class="wrap kavach-grid">
+    <div>
+      <div class="kicker"><span class="seg">New ebook · Paid</span></div>
+      <h2>Family Cyber Kavach: <span class="hl">shield your parents and family from online fraud.</span></h2>
+      <p class="lede">A step-by-step, tick-as-you-go guide to lock down phones, WhatsApp, UPI and bank accounts, spot today's scams, and know exactly what to do in the first hour if money is lost.</p>
+      <ul class="kv-points">
+        <li>“Digital arrest”, fake KYC, .apk files, QR and refund tricks, explained simply</li>
+        <li>8 chapters, about 60 tick-as-you-go steps, plus a big-letter parent mode</li>
+        <li>Spot-the-scam quiz and a 1930 emergency plan</li>
+        <li>Private reader link with your name, sent right after payment</li>
+      </ul>
+      <div class="kv-langs" aria-label="Available languages">
+        <span>English</span><span>हिंदी</span><span>Hinglish</span><span>ગુજરાતી</span><span>मराठी</span><span>தமிழ்</span>
+      </div>
+      <div class="kv-cta">
+        <a href="/store/family-cyber-kavach/" class="btn primary">Get it for ₹199 →</a>
+        <span class="kv-price">₹199<small>one purchase opens all 6 languages</small></span>
+      </div>
+    </div>
+    <div class="kv-card" aria-hidden="true">
+      <div class="shield">🛡️</div>
+      <span class="sub">Paisa Stack ebook</span>
+      <h3>Family Cyber Kavach</h3>
+      <ol>
+        <li>WhatsApp</li>
+        <li>Email &amp; Google account</li>
+        <li>Bank accounts</li>
+        <li>UPI apps</li>
+        <li>Phone, SIM &amp; Aadhaar</li>
+        <li>Scam guide + quiz</li>
+        <li>Protect your parents</li>
+        <li>Emergency: I've been scammed</li>
+      </ol>
+    </div>
+  </div>
+</section>
 
 <section class="block" id="spin-wheel">
   <div class="wrap">
