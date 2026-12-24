@@ -38,7 +38,7 @@ Netlify → site **thunderous-liger-c3c008** → Site configuration → Environm
 | `RAZORPAY_KEY_SECRET` | Key Secret from the same screen | Recommended |
 | `RESEND_API_KEY` | API key from resend.com (to email the link) | For email |
 | `EBOOK_EMAIL_FROM` | e.g. `Paisa Stack <ebooks@paisastack.com>` (domain verified in Resend) | For email |
-| `EBOOK_PRICE_PAISE` | price in paise, e.g. `9900` for ₹99. Only payments at least this big get the ebook | Optional |
+| `EBOOK_PRICE_PAISE` | price in paise, e.g. `19900` for ₹199. Only payments at least this big get the ebook | Optional |
 
 After adding variables: Deploys → **Trigger deploy** so functions pick them up.
 
