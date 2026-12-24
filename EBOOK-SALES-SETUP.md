@@ -1,7 +1,7 @@
 # Ebook sales: one-time setup (Razorpay + Netlify)
 
 Flow: buyer opens `/store/family-cyber-kavach/` → taps **Buy now** → pays on Razorpay
-(`https://rzp.io/rzp/yLNxHoY`) → Razorpay sends them back to `/store/thank-you/` →
+(`https://rzp.io/rzp/as1lmNV2`) → Razorpay sends them back to `/store/thank-you/` →
 their personal reader link opens (`/ebook/read?t=...`) with their name and order number.
 
 Behind the scenes Razorpay also calls `/api/razorpay-webhook`. That function checks
@@ -38,7 +38,7 @@ Netlify → site **thunderous-liger-c3c008** → Site configuration → Environm
 | `RAZORPAY_KEY_SECRET` | Key Secret from the same screen | Recommended |
 | `RESEND_API_KEY` | API key from resend.com (to email the link) | For email |
 | `EBOOK_EMAIL_FROM` | e.g. `Paisa Stack <ebooks@paisastack.com>` (domain verified in Resend) | For email |
-| `EBOOK_PRICE_PAISE` | price in paise, e.g. `9900` for ₹99. Only payments at least this big get the ebook | Optional |
+| `EBOOK_PRICE_PAISE` | price in paise, e.g. `19900` for ₹199. Only payments at least this big get the ebook | Optional |
 
 After adding variables: Deploys → **Trigger deploy** so functions pick them up.
 
