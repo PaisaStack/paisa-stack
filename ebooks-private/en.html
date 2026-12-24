@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family cyber kavach</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one reading column set out like a bank ledger. Big chapter numerals, ruled lines, rubber stamps for finished chapters. */
+:root{--paper:#eef2ef;--card:#ffffff;--ink:#10253a;--ink2:#455b6d;--line:#d0dbd4;--safe:#0d7a5f;--safe-bg:#dcf0e8;--alarm:#c4361d;--alarm-bg:#fbe4dd;--focus:#1b5fd1;--display:'Bricolage Grotesque',system-ui,sans-serif;--body:'Public Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0b1822;--card:#122636;--ink:#e7eff5;--ink2:#9db2c2;--line:#264256;--safe:#46d1a8;--safe-bg:#12392f;--alarm:#ff8068;--alarm-bg:#3b1a14;--focus:#7ab0ff;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0b1822;--card:#122636;--ink:#e7eff5;--ink2:#9db2c2;--line:#264256;--safe:#46d1a8;--safe-bg:#12392f;--alarm:#ff8068;--alarm-bg:#3b1a14;--focus:#7ab0ff;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-text-size-adjust:100%}
+h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+a{color:var(--focus)}:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:12px}
+.brand{font:800 17px var(--display);letter-spacing:-.01em;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ring{position:relative;width:46px;height:46px;flex:none}
+.ring svg{width:46px;height:46px;transform:rotate(-90deg)}
+.ring .tr{stroke:var(--line)}.ring .fg{stroke:var(--safe);transition:stroke-dashoffset .5s}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:700 12px var(--mono)}
+.pm-btn{font:600 13px var(--body);border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:7px 12px;cursor:pointer;white-space:nowrap}
+.pm-btn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.nav{max-width:760px;margin:0 auto;padding:0 16px 8px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;color:var(--ink2);font:600 13px var(--body);padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.nav a.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.panic{position:fixed;right:14px;bottom:14px;z-index:30;background:var(--alarm);color:#fff;text-decoration:none;font:700 14px var(--body);padding:12px 16px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+</style>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">Family cyber kavach</div>
+    <div class="ring" title="Your kavach score"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="tr" cx="24" cy="24" r="20" fill="none" stroke-width="5"/><circle class="fg" id="ringfg" cx="24" cy="24" r="20" fill="none" stroke-width="5" stroke-linecap="round" stroke-dasharray="125.66" stroke-dashoffset="125.66"/></svg><b id="ringtxt">0%</b></div>
+    <button class="pm-btn" id="pm" aria-pressed="false">Parent mode</button>
+  </div>
+  <nav class="nav" id="nav" aria-label="Chapters">
+    <a href="#start">Start</a><a href="#whatsapp">WhatsApp</a><a href="#email">Email</a><a href="#bank">Bank</a><a href="#upi">UPI</a><a href="#phone">Phone &amp; SIM</a><a href="#scams">Scams</a><a href="#parents">Parents</a><a href="#emergency">Emergency</a>
+  </nav>
+</header>
+<style>.lic{background:var(--ink);color:var(--paper);font:500 12px var(--mono);text-align:center;padding:6px 12px}.lic b{font-weight:600}</style>
+<div class="lic">Paisa Stack · Licensed to <b>Demo Buyer</b> · Order #PS-0001 · Personal use only</div>
+<a class="panic" href="#emergency">Scammed? Tap here</a>
+
+<style>
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.cover{padding:36px 0 8px}
+.eyebrow{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.cover h1{font-size:clamp(40px,10vw,68px);font-weight:800;letter-spacing:-.03em;margin:10px 0 14px}
+.cover h1 em{font-style:normal;color:var(--safe)}
+.cover .sub{font-size:19px;color:var(--ink2);max-width:34em;margin:0 0 18px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.facts li{font:500 13px var(--mono);border:1px solid var(--line);background:var(--card);padding:5px 10px;border-radius:6px}
+.rules{display:grid;gap:10px;margin:0;padding:0;list-style:none;counter-reset:r}
+.rules li{counter-increment:r;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--alarm);border-radius:8px;padding:12px 14px 12px 52px;position:relative}
+.rules li::before{content:counter(r);position:absolute;left:14px;top:8px;font:800 28px var(--display);color:var(--alarm)}
+.rules b{display:block}
+.how{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:18px 0 0}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:15px}
+.how b{display:block;font:700 15px var(--display);margin-bottom:2px}
+.plan{margin:0;padding:0;list-style:none;border:1px solid var(--line);border-radius:8px;background:var(--card);overflow:hidden}
+.plan li{display:grid;grid-template-columns:64px 1fr auto;gap:10px;align-items:center;padding:10px 14px;border-top:1px solid var(--line)}
+.plan li:first-child{border-top:0}
+.plan .d{font:500 13px var(--mono);color:var(--ink2)}.plan a{font-weight:600}.plan .t{font:500 12px var(--mono);color:var(--ink2)}
+.sec-h{font-size:24px;margin:34px 0 12px}
+.note{font-size:14px;color:var(--ink2)}
+</style>
+<main>
+<section class="wrap cover" id="start">
+  <div class="eyebrow">Updated December 2026 · for India</div>
+  <h1>Family cyber <em>kavach</em></h1>
+  <p class="sub">A step-by-step guide to locking down WhatsApp, email, bank accounts, UPI and phones, for you and for your parents who live far away.</p>
+  <ul class="facts"><li>8 chapters</li><li id="totalsteps">about 60 steps</li><li>about 2 hours in total</li><li>no jargon</li></ul>
+
+  <h2 class="sec-h">Five rules that stop most frauds</h2>
+  <ol class="rules">
+    <li><b>Never share an OTP, UPI PIN, card CVV or password.</b>No bank, police officer or company will ask for it.<p class="hi">OTP, PIN, CVV, password kisi ko nahi batana. Koi bhi maange to wo fraud hai.</p></li>
+    <li><b>Your UPI PIN is only for sending money.</b>You never enter it to receive money, and you never scan a QR to receive.<p class="hi">PIN sirf paisa bhejne ke liye hota hai. Paisa lene ke liye kabhi PIN ya QR scan nahi.</p></li>
+    <li><b>Never install a file ending in .apk from WhatsApp, SMS or a link.</b>Real apps come only from Play Store or App Store.<p class="hi">WhatsApp ya SMS se aayi .apk file kabhi install nahi karni.</p></li>
+    <li><b>No agency arrests anyone on a video call.</b>"Digital arrest" is a scam. Hang up.<p class="hi">Video call par arrest nahi hoti. Call kaat do, bete/beti ko batao.</p></li>
+    <li><b>Slow down and call a family member first.</b>Every scam needs you to hurry and stay secret.<p class="hi">Jaldi aur secret rakhne ko bole to ruk jao aur ghar walon ko call karo.</p></li>
+  </ol>
+
+  <h2 class="sec-h">How to use this book</h2>
+  <div class="how">
+    <div><b>Tick as you go</b>Each step has a box. Your kavach score at the top fills up as you finish steps.</div>
+    <div><b>Parent mode</b>Switch it on to get larger text, short Hinglish lines and fewer details. Hand your phone to your parents.</div>
+    <div><b>Emergency</b>The red button is always on screen. It leads to a tool that tells you what to do right now.</div>
+  </div>
+
+  <h2 class="sec-h">A one-week plan</h2>
+  <ol class="plan">
+    <li><span class="d">Day 1</span><a href="#whatsapp">WhatsApp</a><span class="t">15 min</span></li>
+    <li><span class="d">Day 2</span><a href="#email">Email and Google account</a><span class="t">15 min</span></li>
+    <li><span class="d">Day 3</span><a href="#bank">Bank accounts</a><span class="t">20 min</span></li>
+    <li><span class="d">Day 4</span><a href="#upi">UPI apps</a><span class="t">15 min</span></li>
+    <li><span class="d">Day 5</span><a href="#phone">Phone, SIM and Aadhaar</a><span class="t">15 min</span></li>
+    <li><span class="d">Day 6</span><a href="#scams">Scam playbook and quiz</a><span class="t">20 min</span></li>
+    <li><span class="d">Day 7</span><a href="#parents">Set up your parents</a><span class="t">30 min</span></li>
+  </ol>
+  <p class="note">Menu names change a little between phone brands and app versions. If a menu looks different, search for the setting name inside Settings. This guide is general safety information, not legal or financial advice.</p>
+</section>
+
+<style>
+.chap{padding-top:40px;scroll-margin-top:110px}
+.ch-head{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:start;border-top:3px solid var(--ink);padding-top:14px;position:relative}
+.ch-head .num{font:800 64px/0.9 var(--display);letter-spacing:-.04em;color:var(--ink);opacity:.9}
+.ch-head h2{font-size:clamp(28px,7vw,40px);font-weight:800;letter-spacing:-.02em}
+.lede{margin:6px 0 0;color:var(--ink2)}
+.cmeta{margin-top:8px;display:flex;align-items:center;gap:10px;font:500 12px var(--mono);color:var(--ink2)}
+.bar{flex:1;max-width:180px;height:6px;background:var(--line);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--safe);transition:width .4s}
+.stamp{position:absolute;right:0;top:12px;border:3px double var(--safe);color:var(--safe);font:800 15px var(--display);letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;border-radius:6px;transform:rotate(-8deg) scale(.6);opacity:0;pointer-events:none;transition:transform .35s,opacity .35s}
+.chap.complete .stamp{transform:rotate(-8deg) scale(1);opacity:.95}
+.steps{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.step{display:grid;grid-template-columns:34px 1fr;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.step.done{border-color:var(--safe);background:linear-gradient(0deg,var(--safe-bg),var(--safe-bg)) ,var(--card)}
+.step[hidden]{display:none}
+.tk{position:relative;width:30px;height:30px;display:block;cursor:pointer}
+.tk input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;width:100%;height:100%}
+.bx{display:block;width:30px;height:30px;border:2px solid var(--ink2);border-radius:8px;background:var(--card);position:relative}
+.tk input:checked+.bx{background:var(--safe);border-color:var(--safe)}
+.tk input:checked+.bx::after{content:"";position:absolute;left:9px;top:3px;width:8px;height:15px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.tk input:focus-visible+.bx{outline:3px solid var(--focus);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sb h3{font-size:19px;font-weight:700;margin-bottom:6px}
+.sb p{margin:6px 0 0;font-size:16px}
+.path{font:500 13.5px/1.5 var(--mono);background:var(--paper);border:1px dashed var(--ink2);border-radius:6px;padding:6px 9px;display:block}
+.tag{display:inline-block;font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--ink2);color:var(--ink2);border-radius:4px;padding:1px 6px;margin-right:6px;vertical-align:2px}
+.tag.opt{border-color:var(--safe);color:var(--safe)}
+.hi{display:none;font-weight:600}
+.callout{border-left:6px solid var(--safe);background:var(--safe-bg);border-radius:8px;padding:12px 14px;margin:14px 0 0}
+.callout.bad{border-left-color:var(--alarm);background:var(--alarm-bg)}
+.callout b{font-family:var(--display)}
+.callout p{margin:6px 0 0}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.tbl th,.tbl td{text-align:left;padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}
+.tbl th{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--ink2);border-top:0;background:var(--paper)}
+.scroll-x{overflow-x:auto}
+body.pm{font-size:21px}body.pm .adv{display:none}body.pm .hi{display:block;color:var(--safe);font-size:1.05em}
+body.pm .step{padding:18px}body.pm .sb h3{font-size:25px}body.pm .path{font-size:16px}
+</style>
+
+<!-- Chapter 1 -->
+<section class="wrap chap" id="whatsapp" data-chap>
+  <header class="ch-head"><span class="num">01</span><div><h2>WhatsApp</h2><p class="lede">Most takeovers start with one stolen 6-digit code. These steps make a stolen code useless.</p><div class="cmeta"><span class="cnt"></span><span class="bar"><i></i></span></div></div><span class="stamp" aria-hidden="true">Surakshit</span></header>
+  <ol class="steps">
+    <li class="step"><label class="tk"><input type="checkbox" id="w1"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3>Turn on two-step verification</h3><span class="path">Settings › Account › Two-step verification › Turn on</span><p>This adds a second lock. Even if someone gets your SMS code, they cannot register your number on their phone without it. If WhatsApp offers a full password, use it. If you only see a 6-digit PIN, avoid birth years and your phone number. Add a recovery email you can open, so you can reset the PIN if you forget it.</p><p class="hi">Account me jaakar Two-step verification chalu karo. Email zaroor daalo.</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="w2"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3>Add a passkey if your app shows it</h3><span class="path">Settings › Account › Passkeys</span><p class="adv">A passkey lets you log back in with your fingerprint or face lock instead of an SMS code. WhatsApp announced in August 2026 that it is rolling out stronger two-step verification and support for several passkeys. The option may not have reached your phone yet. Update WhatsApp and check again later.</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="w3"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3>Never read out the 6-digit code</h3><p>WhatsApp sends a code by SMS only when someone is registering your number. If you did not ask for one and a "friend" or "customer care" asks you to forward it, that is a takeover attempt. Tick this box when you have told everyone in your family.</p><p class="hi">WhatsApp ka 6 digit code kisi ko forward nahi karna, chahe wo dost hi kyun na lage.</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="w4"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3>Remove unknown linked devices</h3><span class="path">Settings › Linked devices</span><p>Open the list. If you see a computer or browser you do not recognise, tap it and log out. Check this once a month.</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="w5"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3>Silence unknown callers</h3><span class="path">Settings › Privacy › Calls › Silence unknown callers</span><p>Scam calls ring on WhatsApp too. Your phone will stop ringing for numbers you have not saved, and you can still see the missed call. On supported Android phones, WhatsApp now shows extra context for unknown callers, such as the country of the number and groups you share.</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="w6"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3>Stop strangers adding you to groups</h3><span class="path">Settings › Privacy › Groups › My contacts</span><p>Investment tip groups and fake job groups often start by adding you without asking. Choosing My contacts stops that.</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="w7"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3>Show your photo and details only to contacts</h3><span class="path">Settings › Privacy › Profile photo, About, Last seen › My contacts</span><p class="adv">Scammers copy a profile photo and a name to pretend to be you or a relative. The less they can see, the harder that gets.</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="w8"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3>Stop files downloading by themselves</h3><span class="path">Settings › Storage and data › Media auto-download</span><p class="adv">Set photos, audio, videos and documents to "No media". You decide what to open.</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="w9"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3>Lock your backups <span class="tag opt">optional</span></h3><span class="path">Settings › Chats › Chat backup › End-to-end encrypted backup</span><p class="adv">This protects your chat history if someone gets into your Google Drive or iCloud. Write down the key or password somewhere safe. If you lose it, the backup cannot be restored.</p></div></li>
+  </ol>
+  <div class="callout bad adv"><b>If your WhatsApp is hacked</b><p>Install WhatsApp again and register your number with the new SMS code. This logs the intruder out. Then turn on two-step verification, check Linked devices, and tell your contacts not to send money to any message from you. The Emergency chapter has the full steps.</p></div>
+</section>
+
+<!-- Chapter 2 -->
+<section class="wrap chap" id="email" data-chap>
+  <header class="ch-head"><span class="num">02</span><div><h2>Email and Google account</h2><p class="lede">Your email is the master key. Anyone who controls it can reset the passwords of your bank, UPI and shopping accounts.</p><div class="cmeta"><span class="cnt"></span><span class="bar"><i></i></span></div></div><span class="stamp" aria-hidden="true">Surakshit</span></header>
+  <ol class="steps">
+    <li class="step"><label class="tk"><input type="checkbox" id="e1"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3>Run the Security Checkup</h3><span class="path">myaccount.google.com › Security › Security Checkup</span><p>Google lists problems for your account and puts the most important ones first. Fix each one it shows. Repeat every few months.</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="e2"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3>Turn on 2-Step Verification</h3><span class="path">myaccount.google.com › Security › 2-Step Verification</span><p>With this on, a stolen password is not enough. Where you can, pick a Google prompt on your phone or an authenticator app instead of SMS codes, because text message codes are easier to trick people into sharing.</p><p class="hi">Google account me 2-Step Verification chalu karo.</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="e3"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3>Create a passkey</h3><span class="path">myaccount.google.com › Security › Passkeys</span><p class="adv">A passkey signs you in with your fingerprint, face or screen lock. It cannot be typed into a fake website, which is why it resists phishing.</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="e4"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3>Check your recovery phone and email</h3><span class="path">myaccount.google.com › Security › Recovery phone / Recovery email</span><p>These help you get back in if you are locked out and help block others. Make sure both are yours and current. You can also add Recovery contacts, trusted people who can help confirm it is you. They never get access to your account.</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="e5"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3>Sign out devices you do not know</h3><span class="path">myaccount.google.com › Security › Your devices › Manage all devices</span><p>Look at every phone and computer. Sign out any you do not recognise or no longer use.</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="e6"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3>Remove apps and extensions you do not need</h3><span class="path">myaccount.google.com › Security › Your connections to third-party apps</span><p class="adv">Every app with access to your account is one more way in. Remove old ones.</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="e7"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3>Use a long, unique password</h3><p>Use a passphrase of four or five unrelated words, and never reuse your email password anywhere else. A password manager, such as the one built into Google or your phone, remembers it for you.</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="e8"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3>Check for secret forwarding</h3><span class="path">Gmail › Settings (gear) › See all settings › Forwarding and POP/IMAP, and Filters and Blocked Addresses</span><p class="adv">After a break-in, attackers often add a rule that copies every new email to them, including bank OTPs and reset links. Delete anything you did not set up.</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="e9"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3>Keep a separate email for money <span class="tag opt">suggestion</span></h3><p class="adv">A fresh email address used only for bank, UPI and investments is hard for spammers to guess and never gets newsletters, so a fake bank email stands out. This is a practical tip, not a Google or RBI rule.</p></div></li>
+  </ol>
+  <div class="callout adv"><b>Spotting a fake email</b><p>Look at the sender's address, not just the name. Be wary of urgency ("account closes today"), unexpected attachments, and links. Type the website yourself or open the app. Google will never ask you to read a verification code to anyone.</p></div>
+</section>
+
+<!-- Chapter 3 -->
+<section class="wrap chap" id="bank" data-chap>
+  <header class="ch-head"><span class="num">03</span><div><h2>Bank accounts</h2><p class="lede">Make your bank tell you the moment money moves, cap how much can move, and know the rules that protect you.</p><div class="cmeta"><span class="cnt"></span><span class="bar"><i></i></span></div></div><span class="stamp" aria-hidden="true">Surakshit</span></header>
+  <ol class="steps">
+    <li class="step"><label class="tk"><input type="checkbox" id="b1"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3>Confirm your mobile number and email at the bank</h3><p>Alerts only reach you if the bank has the right number. RBI rules require banks to send SMS alerts for electronic transactions. Check the registered number in your bank app or at the branch. If it is an old number, change it today.</p><p class="hi">Bank me apna sahi mobile number aur email darj karwao taaki har transaction ka SMS aaye.</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="b2"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3>Install only your bank's official app</h3><p>Open the Play Store or App Store yourself and check the publisher name. Never install a banking app from a link in a message. Fake apps copy the logo and steal your login.</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="b3"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3>Set transaction limits</h3><span class="path">Bank app › Cards or Limits / Manage limits</span><p>Lower the daily limit for UPI, online and card payments to what you really need. Most apps let you raise it again in a minute when required. Options differ by bank.</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="b4"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3>Use a two-account system</h3><p>Keep your main savings in an account that is not linked to UPI. Link UPI to a second account that holds only a small balance. If someone tricks you, the loss is capped.</p><p class="hi">Badi bachat alag account me rakho. UPI wale account me thoda hi paisa rakho.</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="b5"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3>Switch off card features you do not use</h3><span class="path">Bank app › Cards › Manage card</span><p class="adv">Turn off international and online use on cards you rarely use online, and switch them on only when needed.</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="b6"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3>Save your bank's real helpline</h3><p>Take the number from the back of your card, your passbook or the bank's own website, and save it as "Bank official". Never search for it on Google, where fake customer-care numbers appear. Save 1930 as "Cyber fraud" as well.</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="b7"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3>Never share these, with anyone, ever</h3><p>Card number with CVV, card PIN, UPI PIN, net-banking password, OTP. Bank staff do not ask for them. Tick this once you have told your family.</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="b8"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3>Scan your statement every week</h3><p class="adv">Spend two minutes on Sunday looking for a debit you do not recognise. Small test debits are often the first sign.</p></div></li>
+  </ol>
+  <div class="callout adv"><b>Your rights if money leaves your account</b>
+    <p>RBI's customer-protection rules set how much of an unauthorised electronic transaction you can be made to bear, depending on how fast you tell the bank:</p>
+    <div class="scroll-x"><table class="tbl"><thead><tr><th>You report within</th><th>Your liability</th></tr></thead><tbody>
+      <tr><td>3 working days</td><td>Zero</td></tr>
+      <tr><td>4 to 7 working days</td><td>The transaction value or a capped amount, whichever is lower</td></tr>
+      <tr><td>Beyond 7 working days</td><td>As per the bank's board-approved policy</td></tr></tbody></table></div>
+    <p>After you report, the bank should credit the amount back within 10 working days while it investigates. These rules are written for unauthorised transactions that you did not cause. If you shared an OTP or PIN yourself, a bank may treat it as your negligence, so the outcome can differ. Report at once either way, in writing, and keep the complaint number. Ask your bank for its current policy.</p></div>
+</section>
+
+<!-- Chapter 4 -->
+<section class="wrap chap" id="upi" data-chap>
+  <header class="ch-head"><span class="num">04</span><div><h2>UPI apps</h2><p class="lede">Almost every UPI fraud is one trick in a new costume: you are made to send money while believing you are receiving it.</p><div class="cmeta"><span class="cnt"></span><span class="bar"><i></i></span></div></div><span class="stamp" aria-hidden="true">Surakshit</span></header>
+  <ol class="steps">
+    <li class="step"><label class="tk"><input type="checkbox" id="u1"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3>Remember: PIN means money goes out</h3><p>You enter your UPI PIN only to pay. Anyone who says "enter your PIN to receive money" is taking money from you. Say this rule out loud to your family.</p><p class="hi">PIN daalne ka matlab paisa jaayega. Paisa aane ke liye PIN kabhi nahi.</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="u2"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3>Never scan a QR code to receive money</h3><p>A QR code is for paying. To get paid, give your UPI ID or mobile number, or show your own QR for the other person to scan. Refund, prize, rent advance and "buyer payment" scams all use this trick.</p><p class="hi">Paisa lene ke liye QR scan nahi karna. Sirf dene ke liye scan hota hai.</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="u3"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3>Read the name before you pay</h3><p>After you enter a UPI ID or number, the app shows the account holder's name. If it does not match the person or shop you mean to pay, stop. When paying at a shop, make sure the name matches the shop, as fraudsters stick fake QR stickers over real ones.</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="u4"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3>Reject unexpected money requests</h3><p>Approve a request only when you know who sent it, why and how much. One lender's safety guide reports that NPCI stopped person-to-person "collect requests" in October 2025. So a request from an individual is a warning sign. Reject it and do not enter your PIN.</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="u5"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3>Lock the UPI app itself</h3><span class="path">UPI app › Profile or Security › App lock / Screen lock</span><p>Turn on the fingerprint or PIN lock inside the app, and also lock your phone screen, so a lost phone is not an open wallet.</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="u6"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3>Give each PIN a different number</h3><p>Your UPI PIN, ATM PIN and phone unlock code should all be different, and none should be a birth year, 1234 or 0000.</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="u7"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3>Never let anyone see or control your screen</h3><p>"Customer care" callers ask you to install AnyDesk, TeamViewer, QuickSupport or a similar app and read out a code. That hands them your phone. Refuse every time.</p><p class="hi">Koi bhi screen share ya AnyDesk install karwaye to turant mana karo.</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="u8"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3>Get help only from inside the app</h3><span class="path">UPI app › Profile › Help or Support</span><p>Do not search for a customer-care number on Google or social media. Fake numbers are placed there on purpose.</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="u9"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3>Trim linked accounts and set a daily limit</h3><span class="path">UPI app › Profile › Bank accounts and Payment limits</span><p class="adv">Remove accounts you do not use. UPI payments have a daily cap, typically ₹1 lakh, though banks and apps differ. Lower it in your bank app if you can (see the Bank chapter).</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="u10"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3>Use only the genuine app from the official store</h3><p class="adv">Fake UPI apps exist. Install only from the Play Store or App Store, never from a link or an .apk file.</p></div></li>
+  </ol>
+</section>
+
+<!-- Chapter 5 -->
+<section class="wrap chap" id="phone" data-chap>
+  <header class="ch-head"><span class="num">05</span><div><h2>Phone, SIM and Aadhaar</h2><p class="lede">A phone with a bad app installed leaks every OTP that arrives. Fix the phone, then check what is registered in your name.</p><div class="cmeta"><span class="cnt"></span><span class="bar"><i></i></span></div></div><span class="stamp" aria-hidden="true">Surakshit</span></header>
+  <div class="seg" role="group" aria-label="Your phone"><span>Your phone:</span><button type="button" id="os-and" aria-pressed="true">Android</button><button type="button" id="os-ios" aria-pressed="false">iPhone</button></div>
+  <style>.seg{display:flex;gap:8px;align-items:center;margin-top:16px;font:600 14px var(--body)}.seg button{font:600 14px var(--body);border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer}.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}</style>
+  <p class="callout adv" id="ios-note" hidden>iPhones do not let you install .apk files, so that whole trick does not work on them. The other steps still apply: keep iOS updated, use a strong passcode, and do not tap links in unexpected messages.</p>
+  <ol class="steps">
+    <li class="step" data-os="android"><label class="tk"><input type="checkbox" id="p1"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3><span class="tag">Android</span>Turn off "Install unknown apps"</h3><span class="path">Settings › Apps (or Security) › Special app access › Install unknown apps</span><p>Set WhatsApp, Chrome, Files and any browser to "Not allowed". Menu names vary by brand, so search "unknown apps" in Settings. This one switch blocks most fake challan and fake KYC apps.</p><p class="hi">Settings me "Install unknown apps" band rakho.</p></div></li>
+    <li class="step" data-os="android"><label class="tk"><input type="checkbox" id="p2"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3><span class="tag">Android</span>Turn on Play Protect</h3><span class="path">Play Store › your profile picture › Play Protect › gear icon › Scan apps with Play Protect</span><p class="adv">It scans apps for harmful behaviour. Tap Scan once now.</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="p3"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3>Never install a file sent to you</h3><p>Fraudsters send .apk files named like "RTO Challan", "mParivahan", "PM Kisan update", "Gas bill update", "KYC update" or even a wedding invitation. Once installed, such an app can read your SMS and take over WhatsApp, then spread itself to your contacts.</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="p4"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3>Update the phone and apps</h3><span class="path">Settings › System › Software update</span><p class="adv">Updates close holes that attackers use. Turn on automatic updates.</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="p5"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3>Use a strong screen lock</h3><p>Use a 6-digit PIN or longer, or a fingerprint or face lock. Not 1234, not your birth year. Never let a stranger "just look" at your phone.</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="p6"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3>Check which SIMs are in your name</h3><span class="path">sancharsaathi.gov.in (or the Sanchar Saathi app) › Know mobile connections in your name</span><p>Enter your mobile number, the captcha and the OTP you receive. You will see the numbers issued on your ID. Report any you did not take or no longer need, so they can be disconnected.</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="p7"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3>Report fraud calls and messages on Chakshu</h3><span class="path">sancharsaathi.gov.in › Chakshu › Report suspected fraud communication</span><p class="adv">You can report a suspicious call, SMS or WhatsApp message from the last 30 days, with a screenshot. Chakshu is for reporting suspected fraud. If you have already lost money, call 1930 instead.</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="p8"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3>Lock your Aadhaar biometrics <span class="tag opt">optional</span></h3><span class="path">uidai.gov.in › My Aadhaar › Lock/Unlock Biometrics, or the mAadhaar app</span><p class="adv">While locked, your fingerprint, iris and face cannot be used to authenticate. It can take up to 6 hours to activate and costs nothing. When you need biometric authentication, unlock it temporarily. Skip this step if you use biometric services often.</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="p9"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3>Switch on "Find my phone"</h3><span class="path">Android: Settings › Google › Find My Device · iPhone: Settings › your name › Find My</span><p class="adv">If your phone is lost, you can lock or wipe it from another device. Keep your phone's IMEI (dial *#06#) noted somewhere safe, since the Sanchar Saathi tool to block a lost phone asks for it.</p></div></li>
+  </ol>
+</section>
+
+<!-- Chapter 6 -->
+<section class="wrap chap" id="scams" data-chap>
+  <header class="ch-head"><span class="num">06</span><div><h2>Scam playbook</h2><p class="lede">Learn the six stories fraudsters tell. Once you know the story, the trick stops working.</p><div class="cmeta"><span class="cnt"></span><span class="bar"><i></i></span></div></div><span class="stamp" aria-hidden="true">Surakshit</span></header>
+  <style>
+  .sc{margin-top:14px;display:grid;gap:10px}
+  .sc details{background:var(--card);border:1px solid var(--line);border-radius:10px}
+  .sc summary{cursor:pointer;list-style:none;padding:14px 16px;font:700 18px var(--display);display:flex;justify-content:space-between;gap:10px}
+  .sc summary::-webkit-details-marker{display:none}
+  .sc summary::after{content:"+";font:500 24px var(--mono);color:var(--alarm)}
+  .sc details[open] summary::after{content:"\2212"}
+  .sc .in{padding:0 16px 16px;display:grid;gap:8px}
+  .sc .in p{margin:0}.sc .k{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--ink2);display:block;margin-bottom:2px}
+  .sc .do{border-left:4px solid var(--safe);padding-left:10px}
+  </style>
+  <div class="sc">
+    <details open><summary>"Digital arrest"</summary><div class="in"><p><span class="k">The story</span>A caller says they are from CBI, police, customs or narcotics. A parcel or SIM in your name is linked to a crime. You must stay on a video call and move money to a "safe account" to prove you are innocent.</p><p><span class="k">Why it is fake</span>Digital arrest has no legal basis in India. Government agencies do not use WhatsApp or Skype to question or arrest anyone, and none asks you to transfer money to verify. Forged "notices" and uniformed callers are part of the act.</p><p class="do"><span class="k">What to do</span>Hang up. Do not stay on the video call. Tell a family member. If you have paid, call 1930 immediately.</p><p class="hi">Ye pura fraud hai. Call kaat do aur ghar walon ko batao. Paise diye ho to 1930 par call karo.</p></div></details>
+    <details><summary>Fake KYC or "account blocked" message</summary><div class="in"><p><span class="k">The story</span>An SMS, WhatsApp or call says your KYC has expired, your account, SIM or electricity connection will be cut today, and you must tap a link or install an app.</p><p><span class="k">Why it is fake</span>Banks and the telecom department do not threaten disconnection through links. The Department of Telecommunications has said it does not authorise anyone to make such threatening calls.</p><p class="do"><span class="k">What to do</span>Ignore the link. Open your bank's app or call the number on your card. Report the message on Chakshu.</p></div></details>
+    <details><summary>The .apk file</summary><div class="in"><p><span class="k">The story</span>A message from an unknown number, or a known contact whose phone is already infected, offers "RTO Challan", "PM Kisan" or "Gas bill update" as a file to install.</p><p><span class="k">Why it is fake</span>Genuine government apps are available on the official app stores, not as files in a chat. Installing one lets criminals read your SMS and OTPs.</p><p class="do"><span class="k">What to do</span>Do not open it. If you already did: switch on airplane mode, uninstall the app, change your passwords from another device, call your bank and open the Emergency chapter.</p></div></details>
+    <details><summary>QR, refund and "receive money" tricks</summary><div class="in"><p><span class="k">The story</span>A buyer, a delivery agent or customer care says they will pay or refund you. They send a QR or a request and ask you to enter your PIN "to receive".</p><p><span class="k">Why it is fake</span>Receiving never needs your PIN or a QR scan.</p><p class="do"><span class="k">What to do</span>Stop. Give your UPI ID or number instead, or ask them to scan your QR. If they refuse, block them.</p></div></details>
+    <details><summary>Fake customer care and remote-access apps</summary><div class="in"><p><span class="k">The story</span>You search for a helpline on Google, ring a number that turns out to belong to a fraudster, and are asked to install a screen-sharing app.</p><p class="do"><span class="k">What to do</span>Use the helpline printed on your card or inside the official app. Never share your screen or any code with a caller.</p></div></details>
+    <details><summary>Prizes, loans, jobs and "investment tip" groups</summary><div class="in"><p><span class="k">The story</span>You have won a lottery. An instant loan app needs access to your contacts. A part-time job pays you to like videos. A group promises guaranteed returns from stock tips.</p><p><span class="k">Why it is fake</span>Real prizes do not charge fees. A loan app that wants your contacts and photos is a harassment tool. Guaranteed returns do not exist.</p><p class="do"><span class="k">What to do</span>Never pay a fee to receive money. Leave the group. Report the number on Chakshu, or on cybercrime.gov.in if you lost money.</p></div></details>
+  </div>
+
+  <h3 class="sec-h" style="font-size:26px">Spot the scam quiz</h3>
+  <p class="note">Nine real-looking messages. Tap your verdict for each one.</p>
+  <style>
+  .qz{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:10px}
+  .qz .cnt2{font:500 12px var(--mono);color:var(--ink2)}
+  .bubble{margin:10px 0;background:var(--paper);border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:12px 14px}
+  .bubble small{display:block;font:500 12px var(--mono);color:var(--ink2);margin-bottom:4px}
+  .qbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .qbtns button,.qnext{font:700 16px var(--body);border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:10px;padding:12px;cursor:pointer}
+  .qbtns button:disabled{cursor:default;opacity:.55}
+  .qbtns .pick{opacity:1;background:var(--ink);color:var(--paper)}
+  .fb{margin-top:12px;border-radius:8px;padding:12px 14px;display:none}
+  .fb.show{display:block}.fb.good{background:var(--safe-bg);border-left:6px solid var(--safe)}.fb.badc{background:var(--alarm-bg);border-left:6px solid var(--alarm)}
+  .qnext{margin-top:12px;display:none;background:var(--ink);color:var(--paper)}.qnext.show{display:inline-block}
+  .qscore{font:800 44px var(--display)}
+  </style>
+  <div class="qz" id="quiz" aria-live="polite"></div>
+</section>
+
+<!-- Chapter 7 -->
+<section class="wrap chap" id="parents" data-chap>
+  <header class="ch-head"><span class="num">07</span><div><h2>Protect your parents</h2><p class="lede">If you live in another city or country, you cannot look over their shoulder. So build the guardrails once, then check in monthly.</p><div class="cmeta"><span class="cnt"></span><span class="bar"><i></i></span></div></div><span class="stamp" aria-hidden="true">Surakshit</span></header>
+  <p class="adv" style="margin-top:14px">Fraudsters target older people because they are trusting, are often alone at home, and may be unfamiliar with apps. Do this over a 30-minute video call, with their phone in their hands and yours open beside it. Tick each box together.</p>
+  <ol class="steps">
+    <li class="step"><label class="tk"><input type="checkbox" id="f1"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3>Agree the "call me first" rule</h3><p>Before they pay anyone, tap any link, install anything, or act on a call from the police, a bank, a courier or a "relative in trouble", they call you or another named family member first. Make it a rule with no embarrassment attached. A scam fails the moment a second person hears it.</p><p class="hi">Paisa, link, ya police/bank ka call aaye to pehle mujhe call karna.</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="f2"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3>Choose a family code word</h3><p>Pick a word only the family knows. If a "relative" calls or messages in distress and asks for money, they must say it. A suggested habit, not an official rule. It defeats copied photos and cloned voices.</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="f3"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3>Name a local helper</h3><p>Write down a neighbour, relative or friend nearby who can be called when you are asleep or unreachable, and share that number with your parent.</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="f4"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3>Cap the money at risk</h3><p>Move their savings to an account that is not linked to UPI. Link UPI only to an account with a small balance, and lower the daily limit in the bank app (see the Bank chapter, steps 3 and 4).</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="f5"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3>Make sure alerts reach you too</h3><p>Check that their bank SMS alerts are on. If the bank lets you add a second email for alerts, add yours, so you see each transaction as it happens.</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="f6"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3>Switch off unknown apps and turn on Play Protect</h3><p>On an Android phone, follow Phone chapter steps 1 and 2 on their phone together. This single setting blocks the most common malware route.</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="f7"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3>Do WhatsApp together</h3><p>Turn on two-step verification, silence unknown callers, set groups to My contacts, and check Linked devices (WhatsApp chapter, steps 1, 4, 5 and 6). Add a recovery email that belongs to them.</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="f8"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3>Save the emergency numbers on their phone</h3><p>Save you, the local helper, the bank's official helpline and 1930 under clear names, with 1930 saved as "Cyber fraud 1930".</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="f9"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3>Put the 5 rules where they can see them</h3><p>Send them the card below and ask them to keep it as phone wallpaper or a saved photo.</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="f10"><span class="bx" aria-hidden="true"></span><span class="sr">Mark done</span></label><div class="sb"><h3>Book a 10-minute monthly check</h3><p>On the same date each month, check their WhatsApp Linked devices, Google devices, bank statement and installed apps, and ask "Has anyone called you about money or arrest?" Fraud attempts they dismissed are worth hearing about.</p></div></li>
+  </ol>
+  <style>
+  .fridge{margin-top:16px;border:3px solid var(--ink);border-radius:14px;background:var(--card);padding:18px}
+  .fridge h4{font:800 28px var(--display);color:var(--alarm);margin-bottom:6px}
+  .fridge ol{margin:8px 0 0;padding-left:22px;font:600 20px/1.45 var(--body)}
+  .fridge .big{margin-top:12px;font:800 22px var(--display);border-top:2px dashed var(--ink2);padding-top:10px}
+  .msg{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+  .msg pre{white-space:pre-wrap;font:400 15px/1.55 var(--body);margin:8px 0 10px}
+  .cp{font:600 14px var(--body);border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:8px;padding:8px 14px;cursor:pointer}
+  .cpok{font-size:13px;margin-left:8px;color:var(--safe)}
+  </style>
+  <div class="fridge" aria-label="Fridge card for parents">
+    <h4>Rukiye. Pehle poochiye.</h4>
+    <ol>
+      <li>OTP, PIN, password kisi ko nahi.</li>
+      <li>Paisa lene ke liye PIN ya QR scan nahi.</li>
+      <li>.apk file install nahi karni.</li>
+      <li>Video call par arrest nahi hoti.</li>
+      <li>Shak ho to call kaat do. Beta/beti ko call karo.</li>
+    </ol>
+    <div class="big">Cyber fraud helpline: 1930</div>
+  </div>
+  <p class="note">Take a screenshot of this card and send it on WhatsApp.</p>
+  <div class="msg"><b>Message to send your parents (English)</b><pre id="msg-en">Mummy/Papa, one important thing. If any call, message or link talks about money, OTP, UPI PIN, a parcel, or "arrest", please call me first before doing anything. Police, CBI or the bank never ask for money on WhatsApp or a video call. Never share an OTP or your UPI PIN, and never install a file ending in .apk. If you feel unsure, hang up and call me. If money has gone, call 1930 at once.</pre><button class="cp" type="button" data-copy="msg-en">Copy message</button><span class="cpok" role="status"></span></div>
+  <div class="msg"><b>Message to send your parents (Hinglish)</b><pre id="msg-hi">Mummy/Papa, ek zaroori baat. Agar koi bhi call, message ya link paisa, OTP, UPI PIN, parcel ya "arrest" ki baat kare, to kuch bhi karne se pehle mujhe call karna. Police, CBI ya bank kabhi WhatsApp ya video call par paise nahi maangte. OTP ya UPI PIN kisi ko mat batana aur .apk file kabhi install mat karna. Shak ho to call kaat do aur mujhe phone karo. Paisa chala gaya ho to turant 1930 par call karo.</pre><button class="cp" type="button" data-copy="msg-hi">Copy message</button><span class="cpok" role="status"></span></div>
+</section>
+
+<!-- Chapter 8 -->
+<section class="wrap chap" id="emergency" data-chap-nostamp>
+  <header class="ch-head" style="border-top-color:var(--alarm)"><span class="num" style="color:var(--alarm)">08</span><div><h2>Emergency: I have been scammed</h2><p class="lede">Stay calm. Speed matters more than anything else. Police say the first hour is the "golden hour" for stopping money before it leaves the banking system. Recovery is never guaranteed, but delay makes it harder.</p></div></header>
+  <style>
+  .em-call{display:grid;gap:10px;margin-top:16px}
+  .em-call>div{border:2px solid var(--alarm);background:var(--alarm-bg);border-radius:12px;padding:14px 16px}
+  .em-call .n{font:800 44px var(--display);color:var(--alarm);line-height:1}
+  .em-call p{margin:4px 0 0}
+  .clock{margin-top:16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .clock .t{font:500 38px var(--mono);letter-spacing:.03em}
+  .clock button{font:700 14px var(--body);border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:8px;padding:9px 14px;cursor:pointer}
+  .clock button.ghost{background:transparent;color:var(--ink)}
+  .clock p{flex-basis:100%;margin:0;font-size:14px;color:var(--ink2)}
+  .tri{display:grid;gap:8px;margin-top:10px}
+  .tri button{text-align:left;font:600 16px var(--body);border:1.5px solid var(--ink);background:var(--card);color:var(--ink);border-radius:10px;padding:12px 14px;cursor:pointer}
+  .tri button[aria-pressed="true"]{background:var(--alarm);border-color:var(--alarm);color:#fff}
+  .tres{margin-top:14px;background:var(--card);border:2px solid var(--alarm);border-radius:12px;padding:16px}
+  .tres h4{font:800 22px var(--display);margin-bottom:8px}
+  .tres ol{margin:0;padding-left:22px;display:grid;gap:8px}
+  .keep{margin-top:16px}
+  .keep ul{margin:8px 0 0;padding-left:20px}
+  </style>
+  <div class="em-call">
+    <div><div class="n">1930</div><p><b>National Cybercrime Helpline.</b> Call this first if money has left your account, wallet, card or UPI.</p><p class="hi">Paisa gaya? Sabse pehle 1930 par call karo.</p></div>
+    <div style="border-color:var(--ink);background:var(--card)"><div class="n" style="font-size:26px;color:var(--ink)">cybercrime.gov.in</div><p>File the complaint online: Report Financial Fraud or Report Other Cybercrime. Note the acknowledgement number it gives you, and use it to follow up.</p></div>
+  </div>
+  <div class="clock" id="clock"><span class="t" id="clk">00:00</span><button type="button" id="clk-go">Start the clock</button><button type="button" class="ghost" id="clk-rs">Reset</button><p id="clk-msg">The clock is only a reminder to move fast. Tap Start when you begin and work through the steps below.</p></div>
+
+  <h3 class="sec-h" style="font-size:24px">What happened? Tap one.</h3>
+  <div class="tri" id="tri" role="group" aria-label="What happened"></div>
+  <div class="tres" id="tres" aria-live="polite"></div>
+
+  <div class="callout keep"><b>Keep these ready for the helpline and the bank</b>
+    <ul><li>Amount, date and exact time</li><li>Transaction ID or UTR number from your bank or UPI app</li><li>The scammer's phone number, UPI ID, account number and any links</li><li>Screenshots of chats, call logs and messages. Do not delete anything.</li><li>Your bank name and the last four digits of your account</li></ul></div>
+  <p class="callout bad"><b>Beware of "recovery agents".</b> After a fraud, fake agents and cloned helplines approach victims and promise to get the money back for a fee. Use only 1930, cybercrime.gov.in, your bank and your local cyber police station.</p>
+</section>
+
+<style>
+.src{padding:40px 0 100px}
+.src h2{font-size:26px;margin-bottom:10px}
+.src ul{padding-left:20px;display:grid;gap:6px;font-size:15px}
+.fin{margin-top:18px;font-size:13px;color:var(--ink2)}
+</style>
+<section class="wrap src" id="sources">
+  <h2>Official sources and further help</h2>
+  <ul>
+    <li><a href="https://cybercrime.gov.in/" target="_blank" rel="noopener">National Cybercrime Reporting Portal</a> and helpline 1930 (Ministry of Home Affairs, I4C)</li>
+    <li><a href="https://i4c.mha.gov.in/awareness.aspx" target="_blank" rel="noopener">I4C cybercrime awareness material</a></li>
+    <li><a href="https://www.sancharsaathi.gov.in/" target="_blank" rel="noopener">Sanchar Saathi</a>: check SIMs in your name, report fraud with Chakshu, block a lost phone</li>
+    <li><a href="https://uidai.gov.in/" target="_blank" rel="noopener">UIDAI</a>: Aadhaar biometric lock and unlock</li>
+    <li><a href="https://www.rbi.org.in/" target="_blank" rel="noopener">Reserve Bank of India</a>: "Customer Protection – Limiting Liability of Customers in Unauthorised Electronic Banking Transactions" (circular of 6 July 2017)</li>
+    <li><a href="https://myaccount.google.com/" target="_blank" rel="noopener">Google Account</a>: Security Checkup, 2-Step Verification, passkeys and recovery options</li>
+    <li>WhatsApp's own announcement of passkey and two-step verification upgrades, August 2026</li>
+  </ul>
+  <p class="fin">Checked against these sources on 21 December 2026. Apps, menus, limits and rules change, so confirm important details with your bank or the official site. The steps here lower your risk but cannot remove it. This guide is general information, not legal or financial advice. Names such as "XYZ Bank" in the quiz are made up.</p>
+  <p class="fin">Family cyber kavach by Paisa Stack. Licensed for one buyer's personal and family use. Please do not share or resell this link. Updates are free for buyers.</p>
+</section>
+</main>
+
+<script>
+(function(){
+  var KEY='fck-progress-v1', saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){saved={}}
+  var boxes=[].slice.call(document.querySelectorAll('.step input[type=checkbox]'));
+  boxes.forEach(function(b){if(saved[b.id])b.checked=true});
+  var CIRC=125.66;
+  function update(){
+    var vis=boxes.filter(function(b){return !b.closest('.step').hidden});
+    var done=vis.filter(function(b){return b.checked}).length, tot=vis.length;
+    var p=tot?done/tot:0;
+    document.getElementById('ringfg').style.strokeDashoffset=String(CIRC*(1-p));
+    document.getElementById('ringtxt').textContent=Math.round(p*100)+'%';
+    document.getElementById('totalsteps').textContent=tot+' steps';
+    boxes.forEach(function(b){b.closest('.step').classList.toggle('done',b.checked)});
+    document.querySelectorAll('[data-chap]').forEach(function(c){
+      var s=[].slice.call(c.querySelectorAll('.step')).filter(function(x){return !x.hidden});
+      var d=s.filter(function(x){return x.querySelector('input').checked}).length;
+      var cnt=c.querySelector('.cnt'); if(cnt)cnt.textContent=d+' of '+s.length+' done';
+      var bar=c.querySelector('.bar i'); if(bar)bar.style.width=(s.length?100*d/s.length:0)+'%';
+      c.classList.toggle('complete',s.length>0&&d===s.length);
+    });
+  }
+  boxes.forEach(function(b){b.addEventListener('change',function(){
+    saved[b.id]=b.checked;
+    try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}
+    update();
+  })});
+
+  var pm=document.getElementById('pm');
+  pm.addEventListener('click',function(){var on=pm.getAttribute('aria-pressed')!=='true';pm.setAttribute('aria-pressed',String(on));document.body.classList.toggle('pm',on)});
+
+  var andB=document.getElementById('os-and'), iosB=document.getElementById('os-ios');
+  function setOS(os){
+    andB.setAttribute('aria-pressed',String(os==='android'));iosB.setAttribute('aria-pressed',String(os==='ios'));
+    document.querySelectorAll('.step[data-os=android]').forEach(function(s){s.hidden=(os==='ios')});
+    document.getElementById('ios-note').hidden=(os!=='ios');update();
+  }
+  andB.addEventListener('click',function(){setOS('android')});iosB.addEventListener('click',function(){setOS('ios')});
+
+  document.querySelectorAll('.cp').forEach(function(btn){btn.addEventListener('click',function(){
+    var t=document.getElementById(btn.getAttribute('data-copy')).textContent, ok=btn.nextElementSibling;
+    function say(m){ok.textContent=m;setTimeout(function(){ok.textContent=''},2500)}
+    try{navigator.clipboard.writeText(t).then(function(){say('Copied')},function(){say('Could not copy here. Press and hold the text to copy it.')})}catch(e){say('Could not copy here. Press and hold the text to copy it.')}
+  })});
+
+  /* quiz */
+  var Q=[
+   {f:'SMS · unknown sender',t:'Dear customer, your XYZ Bank account will be blocked today. Update PAN now: bit.ly/xyz-kyc-update',s:true,w:'Banks do not block accounts through a link in an SMS. The urgency and the shortened link give it away. Open your bank\u2019s own app or call the number on your card.'},
+   {f:'WhatsApp · unknown number',t:'Traffic challan of \u20B9500 is pending for your vehicle. Install the Parivahan app to view and pay: RTO_Challan.apk',s:true,w:'Real government apps come from the Play Store or App Store, never as an .apk file in a chat. This file can read your SMS and take over your phone.'},
+   {f:'Phone call · "CBI officer"',t:'A parcel in your name has drugs. You are under digital arrest. Stay on this video call and transfer money to a safe account for verification.',s:true,w:'Digital arrest has no legal basis in India. No agency arrests people on a video call or asks for money to verify. Hang up, and call 1930 if you have paid.'},
+   {f:'WhatsApp · marketplace buyer',t:'I have paid \u20B98,000. Scan this QR and enter your UPI PIN to receive it.',s:true,w:'Scanning a QR and entering your PIN always sends money out. You never need your PIN to receive.'},
+   {f:'SMS · right after you tapped Login in your bank\u2019s app',t:'482913 is your OTP to log in to XYZ Bank. Do not share it with anyone.',s:false,w:'You asked for this OTP, it matches your own action, and nobody is asking you to read it out. The rule is never to share an OTP, not never to receive one.'},
+   {f:'WhatsApp · "Papa", new number',t:'Beta, I lost my phone, this is my new number. Urgent, please send \u20B925,000 to this account. Will explain later.',s:true,w:'Call Papa on his old number, or ask for the family code word. Scammers copy a photo and a name, then pull on your emotions.'},
+   {f:'Phone call · "customer care"',t:'Sir, to fix your payment failure, install AnyDesk and tell me the 9-digit code on your screen.',s:true,w:'That code gives the caller full control of your phone, including your UPI app. Genuine support never asks you to install a screen-sharing app.'},
+   {f:'Your UPI app · after a friend\u2019s call',t:'Your friend says "I have sent you \u20B9500." You open your UPI app and see \u20B9500 credited in the history. You were never asked for a PIN.',s:false,w:'This is how receiving money works. It arrives without any PIN, approval or QR scan from you.'},
+   {f:'SMS · unknown sender',t:'Congratulations! You won \u20B925,00,000 in the lottery. Pay \u20B94,999 processing fee to claim.',s:true,w:'You cannot win a lottery you never entered, and real prizes do not ask for a fee first.'}
+  ];
+  var qi=0, score=0, box=document.getElementById('quiz');
+  function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function showQ(){
+    if(qi>=Q.length){
+      box.innerHTML='<div class="cnt2">Finished</div><div class="qscore">'+score+' / '+Q.length+'</div><p>'+(score>=8?'Excellent. You can spot the pattern.':score>=6?'Good. Re-read the scams you missed and try again.':'Read the Scam playbook again, then retry. Each story repeats.')+'</p><button class="qnext show" type="button" id="qre">Try again</button>';
+      document.getElementById('qre').onclick=function(){qi=0;score=0;showQ()};return;
+    }
+    var q=Q[qi];
+    box.innerHTML='<div class="cnt2">Message '+(qi+1)+' of '+Q.length+'</div><div class="bubble"><small>'+esc(q.f)+'</small>'+esc(q.t)+'</div><div class="qbtns"><button type="button" data-a="1">Scam</button><button type="button" data-a="0">Looks safe</button></div><div class="fb" id="fb"></div><button class="qnext" id="qn" type="button">'+(qi===Q.length-1?'See my score':'Next message')+'</button>';
+    box.querySelectorAll('.qbtns button').forEach(function(b){b.onclick=function(){
+      var said=b.getAttribute('data-a')==='1', right=(said===q.s);
+      if(right)score++;
+      box.querySelectorAll('.qbtns button').forEach(function(x){x.disabled=true});b.classList.add('pick');
+      var fb=document.getElementById('fb');fb.className='fb show '+(right?'good':'badc');
+      fb.innerHTML='<b>'+(right?'Correct.':'Not quite.')+' This is '+(q.s?'a scam.':'safe.')+'</b><p style="margin:6px 0 0">'+esc(q.w)+'</p>';
+      document.getElementById('qn').classList.add('show');
+    }});
+    document.getElementById('qn').onclick=function(){qi++;showQ()};
+  }
+  showQ();
+
+  /* emergency triage */
+  var T=[
+   {k:'Money left my account',s:['Call <b>1930</b> now and tell them it is a financial fraud.','Call your bank\u2019s official helpline (from your card or the bank\u2019s app, not Google). Ask them to block your card and freeze UPI or the account. Note the complaint number.','File the complaint at <b>cybercrime.gov.in</b> (Report Financial Fraud). Note the acknowledgement number.','Email or write to your bank today describing the unauthorised transaction. Reporting within 3 working days gives you the strongest protection under RBI rules for unauthorised transactions.','Change your UPI PIN, net-banking password and email password from a clean device.','Follow up with your acknowledgement number at your local cyber police station.']},
+   {k:'I shared an OTP, PIN or card details',s:['Call your bank\u2019s official helpline and block the card or UPI right away.','Change your UPI PIN and net-banking password. Check your recent transactions.','Turn on SMS and email alerts if they are off.','If any money has left, call <b>1930</b> and file at <b>cybercrime.gov.in</b>.','Do not take any further call from the person who asked. Screenshot the chat or call log.']},
+   {k:'I installed an unknown app or gave remote access',s:['Turn on airplane mode, or switch off mobile data and Wi-Fi, to cut the app off.','Uninstall the app (Settings › Apps). Remove AnyDesk, TeamViewer or any screen-sharing app. Run a Play Protect scan.','From <b>another</b> safe device, change your Google, bank and UPI passwords and PINs.','Call your bank to block cards and UPI. If money is missing, call <b>1930</b>.','Warn your contacts: the malware may have sent the same file from your WhatsApp.','If the phone still behaves oddly, back up photos and do a factory reset.']},
+   {k:'My WhatsApp was hacked',s:['Install WhatsApp again and register your number with the new SMS code. This logs the intruder out.','Turn on two-step verification at once (Settings › Account › Two-step verification).','Check Settings › Linked devices and log out any you do not know.','Tell family and friends not to send money to any message from you. Post on your other number if needed.','If you cannot get in, use the Contact us option in WhatsApp support. If money was taken, call <b>1930</b>.']},
+   {k:'My Gmail or email was hacked',s:['On a safe device, use "Forgot password" on the sign-in page to recover the account, then set a new long password.','Turn on 2-Step Verification and check Recovery phone and email.','Open Your devices and sign out everything you do not know.','In Gmail settings, delete any forwarding address or filter you did not create.','Change the passwords of every account that uses this email, starting with your bank, UPI and shopping apps.']},
+   {k:'A caller is threatening me ("digital arrest")',s:['Hang up and do not stay on any video call. No agency arrests anyone on video.','Do not transfer money, share OTPs or share your screen.','Tell a family member now. Screenshot the number and chat.','Report the number on Chakshu (sancharsaathi.gov.in).','If you have already paid, call <b>1930</b> immediately and file at <b>cybercrime.gov.in</b>.']},
+   {k:'My phone or SIM was lost or stolen',s:['Call your mobile operator and block the SIM. Ask for a duplicate SIM later.','Call your bank and ask to disable UPI and mobile banking until you have a new SIM.','Lock or wipe the phone from Find My Device or Find My iPhone.','File a police complaint and keep the copy. Keep the IMEI ready and use the Sanchar Saathi block-lost-phone service (CEIR).','Change the passwords of your Google, WhatsApp and bank accounts from another device.']}
+  ];
+  var tri=document.getElementById('tri'), tres=document.getElementById('tres');
+  T.forEach(function(x,i){
+    var b=document.createElement('button');b.type='button';b.textContent=x.k;b.setAttribute('aria-pressed','false');
+    b.onclick=function(){show(i)};tri.appendChild(b);
+  });
+  function show(i){
+    [].forEach.call(tri.children,function(b,j){b.setAttribute('aria-pressed',String(i===j))});
+    tres.innerHTML='<h4>Do these in order</h4><ol>'+T[i].s.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol>';
+  }
+  show(0);
+
+  /* golden-hour clock */
+  var clk=document.getElementById('clk'),go=document.getElementById('clk-go'),rs=document.getElementById('clk-rs'),cm=document.getElementById('clk-msg'),t0=0,iv=null;
+  function tick(){
+    var s=Math.floor((Date.now()-t0)/1000),m=Math.floor(s/60);
+    clk.textContent=String(m).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+    cm.textContent=m<60?'Keep going. Call 1930 first if you have not yet.':'The first hour has passed. Do not stop. Call 1930 and file the complaint now, as late reporting still matters.';
+  }
+  go.onclick=function(){if(iv)return;t0=Date.now();iv=setInterval(tick,1000);tick();go.textContent='Running'};
+  rs.onclick=function(){clearInterval(iv);iv=null;clk.textContent='00:00';go.textContent='Start the clock';cm.textContent='The clock is only a reminder to move fast. Tap Start when you begin and work through the steps below.'};
+
+  /* nav highlight */
+  var links=[].slice.call(document.querySelectorAll('#nav a'));
+  var secs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))});
+  function onScroll(){
+    var y=window.scrollY+160,cur=0;
+    secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});
+    links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+    var a=links[cur];if(a&&a.scrollIntoView&&!onScroll.lock){var nb=document.getElementById('nav');var l=a.offsetLeft-16;if(Math.abs(nb.scrollLeft-l)>80)nb.scrollTo({left:l,behavior:'smooth'})}
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  setOS('android');onScroll();
+})();
+</script>
+</body>
+</html>
