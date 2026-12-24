@@ -36,7 +36,7 @@
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
-  included_files = ["ebooks-private/*.html"]
+  included_files = ["ebooks-private/*.html.enc"]
 
 [[headers]]
   for = "/store/thank-you/*"

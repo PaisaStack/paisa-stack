@@ -142,16 +142,44 @@ function privateDirCandidates() {
   ];
 }
 
-export function loadEbookHtml(lang) {
+// In the repo the ebooks are stored ENCRYPTED (<lang>.html.enc, AES-256-GCM), so they can sit in
+// a public GitHub repo. The key lives only in the Netlify env var EBOOK_FILES_KEY (base64, 32 bytes).
+// File layout: 12-byte IV | 16-byte auth tag | ciphertext.
+export function decryptEbook(buf, keyB64 = process.env.EBOOK_FILES_KEY) {
+  const key = Buffer.from(String(keyB64 || ""), "base64");
+  if (key.length !== 32) throw new Error("EBOOK_FILES_KEY is missing or not 32 bytes (base64)");
+  const d = crypto.createDecipheriv("aes-256-gcm", key, buf.subarray(0, 12));
+  d.setAuthTag(buf.subarray(12, 28));
+  return Buffer.concat([d.update(buf.subarray(28)), d.final()]).toString("utf8");
+}
+
+export function encryptEbook(html, keyB64) {
+  const key = Buffer.from(keyB64, "base64");
+  const iv = crypto.randomBytes(12);
+  const c = crypto.createCipheriv("aes-256-gcm", key, iv);
+  const body = Buffer.concat([c.update(Buffer.from(html, "utf8")), c.final()]);
+  return Buffer.concat([iv, c.getAuthTag(), body]);
+}
+
+function findEbookFile(lang) {
+  if (!LANGS[lang]) return null;
   for (const dir of privateDirCandidates()) {
-    const f = path.join(dir, `${lang}.html`);
-    if (fs.existsSync(f)) return fs.readFileSync(f, "utf8");
+    const enc = path.join(dir, `${lang}.html.enc`);
+    if (fs.existsSync(enc)) return { file: enc, encrypted: true };
+    const plain = path.join(dir, `${lang}.html`); // local testing only, never committed
+    if (fs.existsSync(plain)) return { file: plain, encrypted: false };
   }
   return null;
 }
 
+export function loadEbookHtml(lang) {
+  const f = findEbookFile(lang);
+  if (!f) return null;
+  return f.encrypted ? decryptEbook(fs.readFileSync(f.file)) : fs.readFileSync(f.file, "utf8");
+}
+
 export function readyLangs() {
-  return Object.keys(LANGS).filter((l) => loadEbookHtml(l) !== null);
+  return Object.keys(LANGS).filter((l) => findEbookFile(l) !== null);
 }
 
 // ---------- email (optional) ----------

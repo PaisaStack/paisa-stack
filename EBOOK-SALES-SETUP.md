@@ -34,6 +34,7 @@ Netlify → site **thunderous-liger-c3c008** → Site configuration → Environm
 |-----|-------|---------|
 | `RAZORPAY_WEBHOOK_SECRET` | the same secret typed in step 2 | Required |
 | `EBOOK_SIGNING_KEY` | any random text, 40+ characters (never share; changing it breaks old links) | Required |
+| `EBOOK_FILES_KEY` | the key that unlocks the encrypted ebook files (given to you privately, never in GitHub) | Required |
 | `RAZORPAY_KEY_ID` | Razorpay → Account & Settings → API Keys → Key Id | Recommended |
 | `RAZORPAY_KEY_SECRET` | Key Secret from the same screen | Recommended |
 | `RESEND_API_KEY` | API key from resend.com (to email the link) | For email |
@@ -43,9 +44,8 @@ Netlify → site **thunderous-liger-c3c008** → Site configuration → Environm
 After adding variables: Deploys → **Trigger deploy** so functions pick them up.
 
 ## 4. Ebook files
-Put the six full ebook HTML files in `ebooks-private/` (see the README there).
-The GitHub repository must be **private** before that, otherwise the files are readable
-on GitHub.
+The six ebooks are stored encrypted in `ebooks-private/*.html.enc` (see the README there),
+so the repository can stay public. Without `EBOOK_FILES_KEY` in Netlify the reader cannot open them.
 
 ## Email delivery: what it needs
 - Razorpay always collects the buyer's email (mandatory field), and the webhook saves it.

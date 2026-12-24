@@ -1,2 +1,5 @@
 node_modules/
 _site/
+
+# Plain ebook files must never be committed: only encrypted *.html.enc
+ebooks-private/*.html
