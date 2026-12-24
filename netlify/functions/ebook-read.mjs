@@ -61,7 +61,10 @@ export default async (req) => {
   let html = loadEbookHtml(lang);
   const { head, bar } = licenceSnippet({ name: lic.name, order, lang, ready, token });
   html = /<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, (m) => m + head) : head + html;
-  html = /<body[^>]*>/i.test(html) ? html.replace(/<body[^>]*>/i, (m) => m + bar) : html + bar;
+  // The ebooks carry a sample licence line (<div class="lic">…Demo Buyer…</div>): swap in this buyer's.
+  const LIC = /<div class="lic">[\s\S]*?<\/div>/;
+  if (LIC.test(html)) html = html.replace(LIC, () => bar);
+  else html = /<body[^>]*>/i.test(html) ? html.replace(/<body[^>]*>/i, (m) => m + bar) : html + bar;
   return new Response(html, { status: 200, headers: HEADERS });
 };
 
