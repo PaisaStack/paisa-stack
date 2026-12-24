@@ -1,7 +1,7 @@
 # Ebook sales: one-time setup (Razorpay + Netlify)
 
 Flow: buyer opens `/store/family-cyber-kavach/` → taps **Buy now** → pays on Razorpay
-(`https://rzp.io/rzp/yLNxHoY`) → Razorpay sends them back to `/store/thank-you/` →
+(`https://rzp.io/rzp/as1lmNV2`) → Razorpay sends them back to `/store/thank-you/` →
 their personal reader link opens (`/ebook/read?t=...`) with their name and order number.
 
 Behind the scenes Razorpay also calls `/api/razorpay-webhook`. That function checks
