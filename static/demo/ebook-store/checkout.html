@@ -44,7 +44,7 @@
 <script>
 var q=new URLSearchParams(location.search);
 var name=(q.get('name')||'Demo Buyer').trim().slice(0,40), lang=q.get('lang')||'gu';
-var LN={gu:'Gujarati',hi:'Hindi',en:'English'};
+var LN={gu:'Gujarati',hi:'Hindi',mr:'Marathi',ta:'Tamil',en:'English'};
 document.getElementById('ln').textContent=LN[lang]||'Gujarati';
 document.getElementById('bn').textContent=name;
 document.getElementById('pay').onclick=function(){

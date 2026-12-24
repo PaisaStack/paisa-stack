@@ -42,7 +42,7 @@ var q=new URLSearchParams(location.search);
 var name=q.get('name')||'Demo Buyer', order=q.get('order')||'PS-000001', lang=q.get('lang')||'gu';
 document.getElementById('nm').textContent=name;
 document.getElementById('od').textContent='#'+order;
-document.getElementById('lg').textContent={gu:'ગુજરાતી (Gujarati)',hi:'हिंदी (Hindi)',en:'English'}[lang]||'Gujarati';
+document.getElementById('lg').textContent={gu:'ગુજરાતી (Gujarati)',hi:'हिंदी (Hindi)',mr:'मराठी (Marathi)',ta:'தமிழ் (Tamil)',en:'English'}[lang]||'Gujarati';
 document.getElementById('read').href='reader.html?'+new URLSearchParams({name:name,order:order,lang:lang}).toString();
 </script>
 </body>

@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>DEMO · Family Cyber Kavach ebook | Paisa Stack</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Gujarati:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Gujarati:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="store.css">
 <style>
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start}
@@ -17,7 +17,7 @@
 .cover .s{font:500 13px var(--mono);color:#9FB0CC;letter-spacing:.06em;text-transform:uppercase}
 .price{font:700 36px var(--display);margin:14px 0 4px}
 .price s{font-size:20px;color:var(--dim);font-weight:500;margin-left:8px}
-.langs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.langs{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin-top:8px}
 .langs button{font:600 15px var(--sans);border:1.5px solid var(--border);background:#fff;border-radius:10px;padding:12px 6px;cursor:pointer}
 .langs button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
 .langs small{display:block;font-weight:500;font-size:11px;opacity:.7}
@@ -43,6 +43,8 @@ ul.pts{padding-left:20px;margin:14px 0}
       <div class="langs" id="langs" role="group" aria-label="Language">
         <button type="button" data-l="gu" aria-pressed="true">ગુજરાતી<small>Gujarati</small></button>
         <button type="button" data-l="hi" aria-pressed="false">हिंदी<small>Hindi</small></button>
+        <button type="button" data-l="mr" aria-pressed="false">मराठी<small>Marathi</small></button>
+        <button type="button" data-l="ta" aria-pressed="false">தமிழ்<small>Tamil</small></button>
         <button type="button" data-l="en" aria-pressed="false">English<small>English</small></button>
       </div>
       <div class="price">₹99 <s>₹199</s></div>
@@ -66,7 +68,7 @@ ul.pts{padding-left:20px;margin:14px 0}
   </div>
 </main>
 <script>
-var T={gu:['ફેમિલી સાયબર <em>કવચ</em>','Gujarati edition'],hi:['फैमिली साइबर <em>कवच</em>','Hindi edition'],en:['Family Cyber <em>Kavach</em>','English edition']};
+var T={gu:['ફેમિલી સાયબર <em>કવચ</em>','Gujarati edition'],hi:['फैमिली साइबर <em>कवच</em>','Hindi edition'],mr:['फॅमिली सायबर <em>कवच</em>','Marathi edition'],ta:['ஃபேமிலி சைபர் <em>கவசம்</em>','Tamil edition'],en:['Family Cyber <em>Kavach</em>','English edition']};
 document.querySelectorAll('#langs button').forEach(function(b){b.onclick=function(){
   document.querySelectorAll('#langs button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
   var l=b.dataset.l;document.getElementById('lang').value=l;
