@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ફેમિલી સાયબર કવચ · DEMO reader</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#eef2ef;--card:#ffffff;--ink:#10253a;--ink2:#455b6d;--line:#d0dbd4;--safe:#0d7a5f;--safe-bg:#dcf0e8;--alarm:#c4361d;--alarm-bg:#fbe4dd;--focus:#1b5fd1;--display:'Bricolage Grotesque','Noto Sans Gujarati',system-ui,sans-serif;--body:'Public Sans','Noto Sans Gujarati',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--paper:#0b1822;--card:#122636;--ink:#e7eff5;--ink2:#9db2c2;--line:#264256;--safe:#46d1a8;--safe-bg:#12392f;--alarm:#ff8068;--alarm-bg:#3b1a14;--focus:#7ab0ff;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-text-size-adjust:100%}
+h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+a{color:var(--focus)}:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.demo-bar{background:#c4361d;color:#fff;text-align:center;font:600 13px system-ui,sans-serif;padding:7px 12px}
+.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:12px}
+.brand{font:800 17px var(--display);letter-spacing:-.01em;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ring{position:relative;width:46px;height:46px;flex:none}
+.ring svg{width:46px;height:46px;transform:rotate(-90deg)}
+.ring .tr{stroke:var(--line)}.ring .fg{stroke:var(--safe);transition:stroke-dashoffset .5s}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:700 12px var(--mono)}
+.pm-btn{font:600 13px var(--body);border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:7px 12px;cursor:pointer;white-space:nowrap}
+.pm-btn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.lic{background:var(--ink);color:var(--paper);font:500 12px var(--mono);text-align:center;padding:6px 12px}.lic b{font-weight:600}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.cover{padding:36px 0 8px}
+.eyebrow{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.cover h1{font-size:clamp(40px,10vw,68px);font-weight:800;letter-spacing:-.03em;margin:10px 0 14px}
+.cover h1 em{font-style:normal;color:var(--safe)}
+.cover .sub{font-size:19px;color:var(--ink2);max-width:34em;margin:0 0 18px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.facts li{font:500 13px var(--mono);border:1px solid var(--line);background:var(--card);padding:5px 10px;border-radius:6px}
+.rules{display:grid;gap:10px;margin:0;padding:0;list-style:none;counter-reset:r}
+.rules li{counter-increment:r;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--alarm);border-radius:8px;padding:12px 14px 12px 52px;position:relative}
+.rules li::before{content:counter(r);position:absolute;left:14px;top:8px;font:800 28px var(--display);color:var(--alarm)}
+.rules b{display:block}
+.sec-h{font-size:24px;margin:34px 0 12px}
+.note{font-size:14px;color:var(--ink2)}
+.chap{padding-top:40px;scroll-margin-top:110px}
+.ch-head{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:start;border-top:3px solid var(--ink);padding-top:14px;position:relative}
+.ch-head .num{font:800 64px/0.9 var(--display);letter-spacing:-.04em;color:var(--ink);opacity:.9}
+.ch-head h2{font-size:clamp(28px,7vw,40px);font-weight:800;letter-spacing:-.02em}
+.lede{margin:6px 0 0;color:var(--ink2)}
+.cmeta{margin-top:8px;display:flex;align-items:center;gap:10px;font:500 12px var(--mono);color:var(--ink2)}
+.bar{flex:1;max-width:180px;height:6px;background:var(--line);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--safe);transition:width .4s}
+.stamp{position:absolute;right:0;top:12px;border:3px double var(--safe);color:var(--safe);font:800 15px var(--display);letter-spacing:.14em;padding:6px 12px;border-radius:6px;transform:rotate(-8deg) scale(.6);opacity:0;pointer-events:none;transition:transform .35s,opacity .35s}
+.chap.complete .stamp{transform:rotate(-8deg) scale(1);opacity:.95}
+.steps{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.step{display:grid;grid-template-columns:34px 1fr;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.step.done{border-color:var(--safe);background:var(--safe-bg)}
+.tk{position:relative;width:30px;height:30px;display:block;cursor:pointer}
+.tk input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;width:100%;height:100%}
+.bx{display:block;width:30px;height:30px;border:2px solid var(--ink2);border-radius:8px;background:var(--card);position:relative}
+.tk input:checked+.bx{background:var(--safe);border-color:var(--safe)}
+.tk input:checked+.bx::after{content:"";position:absolute;left:9px;top:3px;width:8px;height:15px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sb h3{font-size:19px;font-weight:700;margin-bottom:6px}
+.sb p{margin:6px 0 0;font-size:16px}
+.path{font:500 13.5px/1.5 var(--mono);background:var(--paper);border:1px dashed var(--ink2);border-radius:6px;padding:6px 9px;display:block}
+.tag{display:inline-block;font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--safe);color:var(--safe);border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.hi{display:none;font-weight:600}
+.callout{border-left:6px solid var(--safe);background:var(--safe-bg);border-radius:8px;padding:12px 14px;margin:14px 0 0}
+.callout.bad{border-left-color:var(--alarm);background:var(--alarm-bg)}
+.callout b{font-family:var(--display)}.callout p{margin:6px 0 0}
+body.pm{font-size:21px}body.pm .adv{display:none}body.pm .hi{display:block;color:var(--safe);font-size:1.05em}
+body.pm .step{padding:18px}body.pm .sb h3{font-size:25px}
+.locked{margin:40px 0 0;border:2px dashed var(--ink2);border-radius:12px;padding:18px;background:var(--card)}
+.locked ol{margin:10px 0 0;padding-left:22px;color:var(--ink2)}
+.foot{padding:30px 0 80px;font-size:13px;color:var(--ink2)}
+.ph{max-width:520px;margin:60px auto;padding:24px;background:var(--card);border:1px solid var(--line);border-radius:14px;text-align:center;font-family:system-ui,sans-serif}
+</style>
+</head>
+<body>
+<div class="demo-bar">DEMO reader · sample chapter only · not visible on Google</div>
+
+<div id="placeholder" class="ph" hidden>
+  <h2 id="ph-t"></h2>
+  <p>This language edition is a placeholder in the demo. When the translated ebook is ready, buyers of this language will see it here, with the same licence banner.</p>
+  <p><a id="ph-gu" href="#">See the Gujarati sample instead →</a></p>
+</div>
+
+<div id="book">
+<header class="top">
+  <div class="top-in">
+    <div class="brand">ફેમિલી સાયબર કવચ</div>
+    <div class="ring" title="તમારો કવચ સ્કોર"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="tr" cx="24" cy="24" r="20" fill="none" stroke-width="5"/><circle class="fg" id="ringfg" cx="24" cy="24" r="20" fill="none" stroke-width="5" stroke-linecap="round" stroke-dasharray="125.66" stroke-dashoffset="125.66"/></svg><b id="ringtxt">0%</b></div>
+    <button class="pm-btn" id="pm" aria-pressed="false">પેરન્ટ મોડ</button>
+  </div>
+</header>
+<!-- Licence banner: filled in from the order (name + order number) -->
+<div class="lic">Paisa Stack · લાઇસન્સ ધારક: <b id="lic-name">ડેમો ખરીદનાર</b> · ઓર્ડર #<span id="lic-order">PS-0001</span> · માત્ર અંગત ઉપયોગ માટે</div>
+
+<main>
+<section class="wrap cover" id="start">
+  <div class="eyebrow">ડિસેમ્બર 2026 અપડેટ · ભારત માટે</div>
+  <h1>ફેમિલી સાયબર <em>કવચ</em></h1>
+  <p class="sub">WhatsApp, ઈમેલ, બેંક ખાતાં, UPI અને ફોનને સુરક્ષિત કરવાની પગલું-દર-પગલું માર્ગદર્શિકા. તમારા માટે, અને દૂર રહેતા તમારા માતા-પિતા માટે.</p>
+  <ul class="facts"><li>8 પ્રકરણો</li><li>લગભગ 60 પગલાં</li><li>કુલ લગભગ 2 કલાક</li><li>સરળ ભાષા</li></ul>
+
+  <h2 class="sec-h">પાંચ નિયમો જે મોટા ભાગની છેતરપિંડી રોકે છે</h2>
+  <ol class="rules">
+    <li><b>OTP, UPI PIN, કાર્ડ CVV કે પાસવર્ડ કોઈને ન કહો.</b>કોઈ બેંક, પોલીસ અધિકારી કે કંપની આ માંગતી નથી.<p class="hi">OTP, PIN, CVV, પાસવર્ડ કોઈને કહેવાના નથી. કોઈ માંગે તો તે ઠગ છે.</p></li>
+    <li><b>UPI PIN માત્ર પૈસા મોકલવા માટે છે.</b>પૈસા મેળવવા માટે PIN ક્યારેય નાખવાનો નથી, અને પૈસા મેળવવા QR પણ સ્કેન કરવાનો નથી.<p class="hi">PIN ફક્ત પૈસા મોકલવા માટે હોય છે. પૈસા લેવા માટે ક્યારેય PIN કે QR સ્કેન નહીં.</p></li>
+    <li><b>WhatsApp, SMS કે લિંક પરથી આવેલી .apk ફાઇલ ક્યારેય ઇન્સ્ટોલ ન કરો.</b>અસલી એપ ફક્ત Play Store કે App Store પરથી જ આવે છે.<p class="hi">WhatsApp કે SMS પરથી આવેલી .apk ફાઇલ ક્યારેય ઇન્સ્ટોલ કરવાની નથી.</p></li>
+    <li><b>વીડિયો કૉલ પર કોઈ એજન્સી કોઈની ધરપકડ કરતી નથી.</b>“ડિજિટલ અરેસ્ટ” એક સ્કેમ છે. કૉલ કાપી નાખો.<p class="hi">વીડિયો કૉલ પર ધરપકડ થતી નથી. કૉલ કાપો અને દીકરા/દીકરીને કહો.</p></li>
+    <li><b>ધીમા પડો, અને પહેલાં ઘરના કોઈ સભ્યને ફોન કરો.</b>દરેક સ્કેમમાં તમને ઉતાવળ કરાવાય છે અને ચૂપ રહેવા કહેવાય છે.<p class="hi">ઉતાવળ કરવા કે ચૂપ રહેવા કહે તો અટકી જાઓ અને ઘરનાને ફોન કરો.</p></li>
+  </ol>
+</section>
+
+<!-- Chapter 1 -->
+<section class="wrap chap" id="whatsapp" data-chap>
+  <header class="ch-head"><span class="num">01</span><div><h2>WhatsApp</h2><p class="lede">મોટા ભાગના કબજા એક ચોરાયેલા 6 અંકના કોડથી શરૂ થાય છે. આ પગલાં તે કોડને નકામો બનાવી દે છે.</p><div class="cmeta"><span class="cnt"></span><span class="bar"><i></i></span></div></div><span class="stamp" aria-hidden="true">સુરક્ષિત</span></header>
+  <ol class="steps">
+    <li class="step"><label class="tk"><input type="checkbox" id="w1"><span class="bx" aria-hidden="true"></span><span class="sr">પૂરું થયું</span></label><div class="sb"><h3>ટુ-સ્ટેપ વેરિફિકેશન ચાલુ કરો</h3><span class="path">Settings › Account › Two-step verification › Turn on</span><p>આનાથી બીજું તાળું લાગે છે. કોઈને તમારો SMS કોડ મળી જાય તોપણ, તેના વિના તે તમારો નંબર પોતાના ફોનમાં રજિસ્ટર કરી શકતો નથી. WhatsApp પૂરો પાસવર્ડ રાખવાનો વિકલ્પ આપે તો તે જ વાપરો. ફક્ત 6 અંકનો PIN દેખાય તો જન્મનું વર્ષ અને તમારો ફોન નંબર ન રાખો. એવું રિકવરી ઈમેલ ઉમેરો જે તમે ખોલી શકો, જેથી PIN ભૂલી જાઓ તો રીસેટ કરી શકો.</p><p class="hi">Account માં જઈને Two-step verification ચાલુ કરો. Email જરૂર નાખો.</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="w2"><span class="bx" aria-hidden="true"></span><span class="sr">પૂરું થયું</span></label><div class="sb"><h3>તમારી એપમાં દેખાય તો પાસકી ઉમેરો</h3><span class="path">Settings › Account › Passkeys</span><p class="adv">પાસકીથી તમે SMS કોડને બદલે ફિંગરપ્રિન્ટ કે ફેસ લૉકથી ફરી લૉગ ઇન કરી શકો છો. WhatsApp એ ઑગસ્ટ 2026 માં જણાવ્યું કે તે વધુ મજબૂત ટુ-સ્ટેપ વેરિફિકેશન અને ઘણી પાસકીનો સપોર્ટ લાવી રહ્યું છે. શક્ય છે કે આ વિકલ્પ હજુ તમારા ફોન સુધી ન પહોંચ્યો હોય. WhatsApp અપડેટ કરો અને પછી ફરી જુઓ.</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="w3"><span class="bx" aria-hidden="true"></span><span class="sr">પૂરું થયું</span></label><div class="sb"><h3>6 અંકનો કોડ કોઈને વાંચી સંભળાવશો નહીં</h3><p>WhatsApp SMS થી કોડ ત્યારે જ મોકલે છે જ્યારે કોઈ તમારો નંબર રજિસ્ટર કરી રહ્યું હોય. તમે માંગ્યો ન હોય અને કોઈ “મિત્ર” કે “કસ્ટમર કેર” તેને ફૉરવર્ડ કરવા કહે, તો તે કબજો કરવાનો પ્રયાસ છે. ઘરમાં બધાને કહી દીધા પછી આ બૉક્સ ટિક કરો.</p><p class="hi">WhatsApp નો 6 અંકનો કોડ કોઈને ફૉરવર્ડ કરવાનો નથી, ભલે તે મિત્ર જ કેમ ન લાગે.</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="w4"><span class="bx" aria-hidden="true"></span><span class="sr">પૂરું થયું</span></label><div class="sb"><h3>અજાણ્યા લિંક્ડ ડિવાઇસ કાઢી નાખો</h3><span class="path">Settings › Linked devices</span><p>યાદી ખોલો. કોઈ કમ્પ્યુટર કે બ્રાઉઝર ન ઓળખાય તો તેના પર ટૅપ કરીને લૉગ આઉટ કરો. મહિનામાં એક વાર તપાસો.</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="w5"><span class="bx" aria-hidden="true"></span><span class="sr">પૂરું થયું</span></label><div class="sb"><h3>અજાણ્યા કૉલર્સને સાઇલન્ટ કરો</h3><span class="path">Settings › Privacy › Calls › Silence unknown callers</span><p>સ્કેમ કૉલ WhatsApp પર પણ આવે છે. જે નંબર તમે સેવ કર્યા નથી તેમની રિંગ બંધ થઈ જશે, અને મિસ્ડ કૉલ તો દેખાશે.</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="w6"><span class="bx" aria-hidden="true"></span><span class="sr">પૂરું થયું</span></label><div class="sb"><h3>અજાણ્યા લોકોને ગ્રુપમાં ઉમેરતા અટકાવો</h3><span class="path">Settings › Privacy › Groups › My contacts</span><p>ઇન્વેસ્ટમેન્ટ ટિપ ગ્રુપ અને નકલી નોકરીના ગ્રુપ ઘણી વાર પૂછ્યા વિના તમને ઉમેરીને શરૂ થાય છે. My contacts પસંદ કરવાથી તે અટકે છે.</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="w7"><span class="bx" aria-hidden="true"></span><span class="sr">પૂરું થયું</span></label><div class="sb"><h3>ફોટો અને વિગતો ફક્ત કૉન્ટેક્ટ્સને બતાવો</h3><span class="path">Settings › Privacy › Profile photo, About, Last seen › My contacts</span><p class="adv">ઠગ તમારો પ્રોફાઇલ ફોટો અને નામ કૉપી કરીને તમે કે તમારા સંબંધી બની જાય છે. જેટલું ઓછું દેખાશે, એટલું અઘરું થશે.</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="w8"><span class="bx" aria-hidden="true"></span><span class="sr">પૂરું થયું</span></label><div class="sb"><h3>ફાઇલો જાતે ડાઉનલોડ થતી અટકાવો</h3><span class="path">Settings › Storage and data › Media auto-download</span><p class="adv">ફોટા, ઑડિયો, વીડિયો અને ડૉક્યુમેન્ટને “No media” પર સેટ કરો. શું ખોલવું તે તમે નક્કી કરો.</p></div></li>
+    <li class="step"><label class="tk"><input type="checkbox" id="w9"><span class="bx" aria-hidden="true"></span><span class="sr">પૂરું થયું</span></label><div class="sb"><h3>તમારા બેકઅપ લૉક કરો <span class="tag">વૈકલ્પિક</span></h3><span class="path">Settings › Chats › Chat backup › End-to-end encrypted backup</span><p class="adv">કોઈ તમારા Google Drive કે iCloud સુધી પહોંચી જાય તો આ તમારી ચેટ હિસ્ટ્રીને બચાવે છે. કી કે પાસવર્ડ કોઈ સુરક્ષિત જગ્યાએ લખી રાખો. ખોવાઈ જાય તો બેકઅપ પાછો નહીં આવે.</p></div></li>
+  </ol>
+  <div class="callout bad adv"><b>તમારું WhatsApp હેક થાય તો</b><p>WhatsApp ફરી ઇન્સ્ટોલ કરો અને તમારો નંબર નવા SMS કોડથી રજિસ્ટર કરો. તેનાથી ઘૂસણખોર લૉગ આઉટ થઈ જાય છે. પછી ટુ-સ્ટેપ વેરિફિકેશન ચાલુ કરો, Linked devices તપાસો, અને તમારા કૉન્ટેક્ટ્સને કહો કે તમારા નામે આવેલા કોઈ પણ મેસેજ પર પૈસા ન મોકલે.</p></div>
+
+  <div class="locked" id="more">
+    <b>DEMO: sample ends here.</b> The full ebook continues with:
+    <ol start="2"><li>ઈમેલ અને Google ખાતું</li><li>બેંક ખાતાં</li><li>UPI એપ</li><li>ફોન, SIM અને આધાર</li><li>સ્કેમ પ્લેબુક અને ક્વિઝ</li><li>તમારા માતા-પિતાને સુરક્ષિત કરો</li><li>ઇમર્જન્સી: મારી સાથે છેતરપિંડી થઈ</li></ol>
+  </div>
+</section>
+<section class="wrap foot">
+  ફેમિલી સાયબર કવચ, Paisa Stack તરફથી. ફક્ત <b id="lic-name2">ડેમો ખરીદનાર</b> (ઓર્ડર #<span id="lic-order2">PS-0001</span>) ના અંગત અને પારિવારિક ઉપયોગ માટે લાઇસન્સ. કૃપા કરીને આ લિંક શેર કે ફરી ન વેચો.
+</section>
+</main>
+</div>
+
+<script>
+(function(){
+  var q=new URLSearchParams(location.search);
+  var name=(q.get('name')||'').trim().slice(0,40), order=(q.get('order')||'').trim().slice(0,20), lang=q.get('lang')||'gu';
+  // textContent only, so a name typed by a buyer can never inject HTML
+  if(name){document.getElementById('lic-name').textContent=name;document.getElementById('lic-name2').textContent=name}
+  if(order){document.getElementById('lic-order').textContent=order;document.getElementById('lic-order2').textContent=order}
+
+  if(lang!=='gu'){
+    document.getElementById('book').hidden=true;
+    var ph=document.getElementById('placeholder');ph.hidden=false;
+    document.getElementById('ph-t').textContent=lang==='hi'?'हिंदी संस्करण जल्द आ रहा है':'English edition coming soon';
+    q.set('lang','gu');document.getElementById('ph-gu').href='?'+q.toString();
+    return;
+  }
+
+  var KEY='fck-demo-progress', saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+  var boxes=[].slice.call(document.querySelectorAll('.step input[type=checkbox]'));
+  boxes.forEach(function(b){if(saved[b.id])b.checked=true});
+  function update(){
+    var done=boxes.filter(function(b){return b.checked}).length, tot=boxes.length, p=tot?done/tot:0;
+    document.getElementById('ringfg').style.strokeDashoffset=String(125.66*(1-p));
+    document.getElementById('ringtxt').textContent=Math.round(p*100)+'%';
+    boxes.forEach(function(b){b.closest('.step').classList.toggle('done',b.checked)});
+    document.querySelectorAll('[data-chap]').forEach(function(c){
+      var s=[].slice.call(c.querySelectorAll('.step')), d=s.filter(function(x){return x.querySelector('input').checked}).length;
+      c.querySelector('.cnt').textContent=d+' / '+s.length+' પૂરાં';
+      c.querySelector('.bar i').style.width=(100*d/s.length)+'%';
+      c.classList.toggle('complete',d===s.length);
+    });
+  }
+  boxes.forEach(function(b){b.addEventListener('change',function(){saved[b.id]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}update()})});
+  var pm=document.getElementById('pm');
+  pm.addEventListener('click',function(){var on=pm.getAttribute('aria-pressed')!=='true';pm.setAttribute('aria-pressed',String(on));document.body.classList.toggle('pm',on)});
+  update();
+})();
+</script>
+</body>
+</html>

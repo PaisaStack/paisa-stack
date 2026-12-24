@@ -22,3 +22,9 @@
   from = "/freebies"
   to = "/business-guides/"
   status = 301
+
+# --- Demo pages: never indexed by search engines ---
+[[headers]]
+  for = "/demo/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
