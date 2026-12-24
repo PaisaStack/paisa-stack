@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Your ebook | Paisa Stack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Gujarati:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Tamil:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../store.css">
+<style>
+.ok{max-width:480px;margin:0 auto}
+.tick{width:64px;height:64px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:34px;margin:0 auto 12px}
+.rows{margin:18px 0;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.rows div{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border-top:1px solid var(--border);font-size:15px}
+.rows div:first-child{border-top:0}
+.rows b{font-family:var(--mono)}
+select.f{width:100%;font:16px var(--sans);padding:12px 14px;border:1px solid rgba(18,32,61,.25);border-radius:9px;background:#fff}
+.err{color:var(--rose);font-size:14px;margin-top:10px}
+.spin{display:inline-block;width:22px;height:22px;border:3px solid var(--border);border-top-color:var(--teal);border-radius:50%;animation:r 1s linear infinite;vertical-align:middle;margin-right:8px}
+@keyframes r{to{transform:rotate(360deg)}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="nav"><div class="nav-in"><a class="brand" href="/"><span class="logo">₹</span>Paisa Stack</a></div></header>
+<main class="wrap">
+  <!-- 1. Waiting for payment confirmation -->
+  <div class="card ok" id="wait" hidden><p><span class="spin"></span>Confirming your payment with Razorpay…</p></div>
+
+  <!-- 2. Ready -->
+  <div class="card ok" id="ready" hidden>
+    <div class="tick">✓</div>
+    <h1 style="font-size:28px;text-align:center">Payment successful</h1>
+    <p class="muted" style="text-align:center">Thank you, <span id="nm"></span>! Your ebook is ready.</p>
+    <div class="rows">
+      <div><span>Order number</span><b id="od"></b></div>
+      <div><span>Ebook</span><span id="bk"></span></div>
+    </div>
+    <label class="f" for="lang">Language</label>
+    <select class="f" id="lang"></select>
+    <p style="margin-top:16px"><a class="btn gold block" id="read" href="#">Open my ebook →</a></p>
+    <p class="muted small">This link is personal: it shows your name and order number. Bookmark it, or find it again in your email. You can switch language inside the ebook.</p>
+  </div>
+
+  <!-- 3. Look up an order -->
+  <div class="card ok" id="lookup" hidden>
+    <h1 style="font-size:26px">Get your ebook link</h1>
+    <p class="muted">Enter the <b>Payment ID</b> from your Razorpay receipt email or SMS. It starts with <code>pay_</code>.</p>
+    <form id="f">
+      <label class="f" for="pid">Payment ID</label>
+      <input class="f" id="pid" required placeholder="pay_XXXXXXXXXXXXXX" autocomplete="off" spellcheck="false">
+      <label class="f" for="em">Email used for payment</label>
+      <input class="f" id="em" type="email" required placeholder="you@example.com">
+      <p style="margin-top:16px"><button class="btn block" type="submit">Get my ebook</button></p>
+      <div class="err" id="err" hidden></div>
+    </form>
+    <p class="muted small">Need help? Write to us from the <a href="/contact.html">contact page</a> with your payment ID.</p>
+  </div>
+</main>
+<script>
+(function(){
+  var LANGS={gu:'ગુજરાતી (Gujarati)',hi:'हिंदी (Hindi)',hinglish:'Hinglish',mr:'मराठी (Marathi)',ta:'தமிழ் (Tamil)',en:'English'};
+  var $=function(id){return document.getElementById(id)};
+  var q=new URLSearchParams(location.search);
+  // Razorpay adds the payment id when it sends the buyer back here.
+  var pid=q.get('razorpay_payment_id')||q.get('payment_id')||'';
+  var prefLang='';try{prefLang=localStorage.getItem('ps-ebook-lang')||''}catch(e){}
+  // Do not keep the payment id in the address bar / history.
+  if(pid){try{history.replaceState(null,'',location.pathname)}catch(e){}}
+
+  function show(id){['wait','ready','lookup'].forEach(function(x){$(x).hidden=(x!==id)})}
+
+  function claim(paymentId,email,tries){
+    show('wait');
+    fetch('/api/ebook-claim',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({paymentId:paymentId,email:email,lang:prefLang})})
+      .then(function(r){return r.json().then(function(j){return {s:r.status,j:j}})})
+      .then(function(res){
+        if(res.s===200)return ready(res.j);
+        if(res.s===404&&tries>0)return setTimeout(function(){claim(paymentId,email,tries-1)},5000);
+        show('lookup');$('pid').value=paymentId;$('err').hidden=false;
+        $('err').textContent=res.s===410?'This order was refunded, so the ebook link is no longer active.'
+          :res.s===400?'That does not look like a Razorpay payment ID. It starts with pay_.'
+          :'We could not find this payment yet. If you paid just now, wait a minute and try again. Still stuck? Contact us with your payment ID.';
+      })
+      .catch(function(){show('lookup');$('err').hidden=false;$('err').textContent='Network problem. Please try again.'});
+  }
+
+  function ready(d){
+    $('nm').textContent=d.name;$('od').textContent='#'+d.order;$('bk').textContent=d.book;
+    var langs=(d.readyLangs&&d.readyLangs.length)?d.readyLangs:Object.keys(LANGS);
+    var sel=$('lang');sel.innerHTML='';
+    langs.forEach(function(l){var o=document.createElement('option');o.value=l;o.textContent=LANGS[l]||l;sel.appendChild(o)});
+    var start=langs.indexOf(d.lang)>=0?d.lang:(langs.indexOf(prefLang)>=0?prefLang:langs[0]);
+    sel.value=start;
+    function setLink(){var u=new URL(d.link);u.searchParams.set('lang',sel.value);$('read').href=u.toString()}
+    sel.onchange=setLink;setLink();
+    show('ready');
+  }
+
+  $('f').onsubmit=function(e){e.preventDefault();$('err').hidden=true;claim($('pid').value.trim(),$('em').value.trim(),0)};
+  if(pid)claim(pid,'',12);else show('lookup');
+})();
+</script>
+</body>
+</html>
