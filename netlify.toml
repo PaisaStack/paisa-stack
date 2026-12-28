@@ -29,7 +29,7 @@
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
 
-# --- Paid ebook delivery (Razorpay -> signed private reader link) ---
+# --- Paid ebook delivery (UPI payment -> manual approval -> signed private reader link) ---
 # Functions live in netlify/functions. The full ebooks live in /ebooks-private,
 # which is NOT copied into the public site: only the reader function can read them,
 # and only for a buyer with a valid signed link.
@@ -43,3 +43,10 @@
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
     Referrer-Policy = "no-referrer"
+
+[[headers]]
+  for = "/store/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Referrer-Policy = "no-referrer"
+    Cache-Control = "no-store"

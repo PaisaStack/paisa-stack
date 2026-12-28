@@ -1,12 +1,15 @@
-// Shared helpers for paid-ebook delivery (Razorpay -> signed private reader link).
+// Shared helpers for paid-ebook delivery (UPI payment -> manual check -> signed private reader link).
+//
+// Personal UPI cannot be verified automatically: the buyer submits their UPI reference
+// number (UTR), the owner checks it in their bank / UPI app, and approves it on /store/admin/.
 //
 // Secrets come ONLY from Netlify environment variables, never from the repo:
-//   RAZORPAY_WEBHOOK_SECRET  the secret typed when creating the webhook in Razorpay
 //   EBOOK_SIGNING_KEY        any long random string; signs every buyer's reader link
+//   EBOOK_FILES_KEY          unlocks the encrypted ebook files in /ebooks-private
+//   ORDERS_ADMIN_PASSWORD    password for the orders admin page (/store/admin/)
 // Optional:
-//   RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET  lets the thank-you page confirm a payment
-//                                          directly with Razorpay if the webhook is late
-//   RESEND_API_KEY / EBOOK_EMAIL_FROM      sends the buyer an email with their link
+//   RESEND_API_KEY / EBOOK_EMAIL_FROM      emails the buyer their link when approved
+//   ORDERS_NOTIFY_EMAIL                    emails the owner when a new order comes in
 
 import crypto from "node:crypto";
 import fs from "node:fs";
@@ -48,15 +51,54 @@ export function cleanName(s) {
 }
 
 export function orderLabel(paymentId) {
-  return "PS-" + String(paymentId).replace(/^pay_/, "");
+  return "PS-" + String(paymentId).replace(/^(pay|upi)_/, "");
 }
 
-// ---------- Razorpay webhook signature ----------
-// Razorpay signs the RAW request body with HMAC-SHA256 (hex) using the webhook secret.
-export function verifyRazorpaySignature(rawBody, signature, secret) {
-  if (!secret || !signature) return false;
-  const expected = crypto.createHmac("sha256", secret).update(rawBody).digest("hex");
-  return safeEqual(expected, signature);
+// ---------- price + UPI details ----------
+// PRICE: keep the same as the price shown on /store/family-cyber-kavach/.
+export const PRICE_RUPEES = 199;
+
+export function newOrderId() {
+  // e.g. upi_MJ4K2A7QX: time-ordered, short enough to read out on WhatsApp.
+  return "upi_" + Date.now().toString(36).toUpperCase() + crypto.randomBytes(3).toString("hex").toUpperCase().slice(0, 4);
+}
+
+export const isOrderId = (s) => /^upi_[A-Z0-9]{8,20}$/.test(String(s));
+
+// UPI reference number (also called UTR / RRN / UPI Ref No / UPI transaction ID): 12 digits.
+export function cleanUtr(s) {
+  const d = String(s ?? "").replace(/[\s-]/g, "");
+  return /^\d{12}$/.test(d) ? d : "";
+}
+
+// Indian mobile number -> 91XXXXXXXXXX (for wa.me links), or "" if it does not look right.
+export function cleanPhone(s) {
+  let d = String(s ?? "").replace(/\D/g, "");
+  if (d.length === 12 && d.startsWith("91")) d = d.slice(2);
+  if (d.length === 11 && d.startsWith("0")) d = d.slice(1);
+  return /^[6-9]\d{9}$/.test(d) ? "91" + d : "";
+}
+
+export function cleanEmail(s) {
+  const e = String(s ?? "").trim().toLowerCase().slice(0, 120);
+  return /^[^\s@<>]+@[^\s@<>]+\.[a-z]{2,}$/.test(e) ? e : "";
+}
+
+// Same contact? Used when a buyer looks up their order with UTR + email or WhatsApp number.
+export function contactMatches(order, contact) {
+  const c = String(contact ?? "").trim();
+  if (!c) return false;
+  if (c.includes("@")) return Boolean(order.email) && cleanEmail(c) === order.email;
+  const p = cleanPhone(c);
+  return Boolean(p) && p === order.phone;
+}
+
+// ---------- admin password ----------
+export function checkAdmin(req) {
+  const pw = process.env.ORDERS_ADMIN_PASSWORD;
+  if (!pw || pw.length < 10) return { ok: false, status: 503, error: "admin_not_configured" };
+  const given = req.headers.get("x-admin-password") || "";
+  return safeEqual(given, pw) ? { ok: true } : { ok: false, status: 401, error: "wrong_password" };
 }
 
 // ---------- reader-link tokens ----------
@@ -81,7 +123,7 @@ export function readToken(token) {
   if (!safeEqual(expected, sig)) return null;
   try {
     const data = JSON.parse(fromB64u(payload).toString("utf8"));
-    if (data.b !== BOOK.id || !/^pay_[A-Za-z0-9]+$/.test(data.p)) return null;
+    if (data.b !== BOOK.id || !/^(pay|upi)_[A-Za-z0-9]+$/.test(data.p)) return null;
     return { paymentId: data.p, name: cleanName(data.n), issuedAt: data.t };
   } catch {
     return null;
@@ -96,37 +138,16 @@ export function readerUrl(token, lang) {
 }
 
 // ---------- order store (Netlify Blobs) ----------
+// Keys: upi_<id> -> order JSON, utr_<12 digits> -> { id } (stops one payment being used twice).
 export async function orderStore() {
   const { getStore } = await import("@netlify/blobs");
   return getStore({ name: "ebook-orders", consistency: "strong" });
 }
 
-// ---------- pull buyer details out of a Razorpay event ----------
-// Works for Payment Pages and Payment Links. Custom form fields arrive in payment.notes,
-// keyed by the field's name, so we look for anything that looks like "name" / "language".
-export function orderFromPayment(payment, extra = {}) {
-  const notes = payment && payment.notes && !Array.isArray(payment.notes) ? payment.notes : {};
-  const pick = (re) => {
-    for (const [k, v] of Object.entries(notes)) if (re.test(k) && typeof v === "string" && v.trim()) return v.trim();
-    return "";
-  };
-  const email = String(payment.email || pick(/mail/i) || "").trim().toLowerCase();
-  const name = cleanName(pick(/name/i) || extra.customerName || (email ? email.split("@")[0] : "") || "Paisa Stack reader");
-  const langRaw = pick(/lang|bhasha|edition/i).toLowerCase();
-  const LANG_WORDS = [["hinglish", "hinglish"], ["gujarati", "gu"], ["hindi", "hi"], ["marathi", "mr"], ["tamil", "ta"], ["english", "en"]];
-  const hit = LANG_WORDS.find(([w]) => langRaw.includes(w));
-  const lang = hit ? hit[1] : (LANGS[langRaw] ? langRaw : "");
-  return {
-    paymentId: payment.id,
-    email,
-    phone: String(payment.contact || ""),
-    name,
-    lang,
-    amount: payment.amount,
-    currency: payment.currency,
-    status: payment.status,
-    createdAt: payment.created_at,
-  };
+// Payment screenshots (optional, uploaded by buyers), key = order id.
+export async function screenshotStore() {
+  const { getStore } = await import("@netlify/blobs");
+  return getStore({ name: "ebook-upi-screenshots", consistency: "strong" });
 }
 
 // ---------- private ebook files ----------
@@ -187,7 +208,7 @@ export async function sendReaderEmail(order, link) {
   const key = process.env.RESEND_API_KEY, from = process.env.EBOOK_EMAIL_FROM;
   if (!key || !from || !order.email) return { sent: false, reason: "email not configured" };
   const html = `<p>Namaste ${htmlEscape(order.name)},</p>
-<p>Thank you for buying <b>${BOOK.title}</b> from Paisa Stack. Your order number is <b>#${htmlEscape(orderLabel(order.paymentId))}</b>.</p>
+<p>Thank you for buying <b>${BOOK.title}</b> from Paisa Stack. Your order number is <b>#${htmlEscape(orderLabel(order.id || order.paymentId))}</b>.</p>
 <p><a href="${htmlEscape(link)}" style="display:inline-block;background:#D4AF5A;color:#0E1B33;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:600">Open my ebook</a></p>
 <p>This is your personal link. Save this email to open the ebook again on any phone. You can switch language inside the ebook.</p>
 <p>Please do not share or resell this link: it carries your name and order number.</p>
@@ -196,6 +217,22 @@ export async function sendReaderEmail(order, link) {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify({ from, to: [order.email], subject: `Your ebook: ${BOOK.title}`, html }),
+  });
+  return { sent: res.ok, reason: res.ok ? "" : `resend ${res.status}` };
+}
+
+// Tells the owner a new UPI order is waiting (only if Resend + ORDERS_NOTIFY_EMAIL are set).
+export async function sendOwnerNotice(order) {
+  const key = process.env.RESEND_API_KEY, from = process.env.EBOOK_EMAIL_FROM, to = process.env.ORDERS_NOTIFY_EMAIL;
+  if (!key || !from || !to) return { sent: false, reason: "notice not configured" };
+  const html = `<p>New ebook order waiting for your check:</p>
+<p><b>${htmlEscape(order.name)}</b> · ₹${htmlEscape(order.amount)} · UTR <b>${htmlEscape(order.utr)}</b><br>
+Order #${htmlEscape(orderLabel(order.id))}</p>
+<p>Check this UTR in your bank / UPI app, then approve it here: <a href="${SITE_URL}/store/admin/">${SITE_URL}/store/admin/</a></p>`;
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ from, to: [to], subject: `New ebook order: ₹${order.amount} UTR ${order.utr}`, html }),
   });
   return { sent: res.ok, reason: res.ok ? "" : `resend ${res.status}` };
 }
