@@ -24,6 +24,22 @@
 ul.pts{padding-left:20px;margin:14px 0}
 .note{background:var(--teal-soft);border-left:4px solid var(--teal);padding:10px 14px;border-radius:8px;font-size:14px;margin-top:14px}
 .how{margin-top:28px}
+.pay{margin-top:28px;scroll-margin-top:16px}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font:700 15px var(--mono);margin-right:10px;vertical-align:3px}
+.paygrid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:start;margin-top:14px}
+@media(max-width:620px){.paygrid{grid-template-columns:1fr}}
+.qrbox{text-align:center}
+.qrbox img{display:block;width:240px;height:240px;object-fit:contain;border:1px solid var(--border);border-radius:12px;background:#fff;padding:8px;margin:0 auto 6px}
+.kv{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.kv span{color:var(--dim);min-width:72px}
+.kv b{font-family:var(--mono);word-break:break-all}
+.copy{font:600 13px var(--sans);border:1px solid var(--border);background:#fff;border-radius:8px;padding:5px 10px;cursor:pointer}
+.mob-only{display:none}
+body.mobile .mob-only{display:block}
+.mono{font-family:var(--mono)!important;letter-spacing:.06em}
+.help{margin-top:6px}.help ul{margin:6px 0;padding-left:18px}
+.err{color:var(--rose);font-size:14px;margin-top:10px}
+input[type=file].f{padding:9px}
 .how ol{padding-left:20px}
 </style>
 </head>
@@ -48,7 +64,7 @@ ul.pts{padding-left:20px;margin:14px 0}
         <button type="button" data-l="ta" aria-pressed="false">தமிழ்<small>Tamil</small></button>
         <button type="button" data-l="en" aria-pressed="false">English<small>English</small></button>
       </div>
-      <!-- PRICE: keep this the same as the amount on the Razorpay payment page -->
+      <!-- PRICE: keep this the same as PRICE_RUPEES in netlify/lib/ebook.mjs and the amount in the UPI box below -->
       <div class="price" id="price">₹199</div>
       <ul class="pts">
         <li>8 chapters, about 60 tick-as-you-go steps</li>
@@ -57,18 +73,68 @@ ul.pts{padding-left:20px;margin:14px 0}
         <li>One purchase opens every language edition</li>
         <li>Free updates</li>
       </ul>
-      <!-- Razorpay payment page. After payment Razorpay sends the buyer to /store/thank-you/ -->
-      <p style="margin-top:18px"><a class="btn gold block" id="buy" href="https://rzp.io/rzp/as1lmNV2" rel="noopener">Buy now · Pay with UPI, card or net-banking</a></p>
-      <div class="note">Secure payment by <b>Razorpay</b>. Right after paying you get your personal reading link on screen and by email. Use the same email you can open on your phone.</div>
+      <p style="margin-top:18px"><a class="btn gold block" href="#pay">Buy now · Pay ₹199 by UPI</a></p>
     </div>
   </div>
+
+  <!-- ===== UPI payment. Owner's details: change ONLY these three data-* values (and upi-qr.png) ===== -->
+  <section class="card pay" id="pay" data-upi-id="REPLACE_WITH_UPI_ID" data-upi-name="Paisa Stack" data-amount="199">
+    <h2 style="font-size:24px"><span class="num">1</span>Pay ₹199 by UPI</h2>
+    <p class="muted">Use any UPI app: Google Pay, PhonePe, Paytm, BHIM or your bank app.</p>
+    <div class="paygrid">
+      <div class="qrbox">
+        <img id="qr" src="/store/upi-qr.png" alt="UPI QR code for paying Paisa Stack" width="240" height="240">
+        <div class="small muted">Scan with any UPI app</div>
+      </div>
+      <div>
+        <div class="kv"><span>Amount</span><b>₹199</b></div>
+        <div class="kv"><span>UPI ID</span><b id="upi-id">…</b><button type="button" class="copy" id="copy-upi">Copy</button></div>
+        <div class="kv"><span>Name</span><b id="upi-name">…</b></div>
+        <p class="mob-only"><a class="btn block" id="upi-app" href="#">Open my UPI app and pay ₹199</a></p>
+        <p class="small muted mob-only">If the button does not open your app, take a screenshot of the QR code and use “scan from gallery” in your UPI app, or pay to the UPI ID above.</p>
+        <p class="small muted">Please pay exactly <b>₹199</b>. After paying, your app shows a <b>12-digit UPI reference number</b> (also called UTR or UPI Ref No). You need it in step 2.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card pay">
+    <h2 style="font-size:24px"><span class="num">2</span>Send your payment details</h2>
+    <p class="muted">We check every payment by hand in our bank app, usually within a few hours (9 AM to 10 PM). As soon as it is confirmed, your ebook unlocks on the next page and we send you the link on WhatsApp or email.</p>
+    <form id="order" novalidate>
+      <label class="f" for="o-name">Your name <span class="muted small">(printed on your ebook)</span></label>
+      <input class="f" id="o-name" name="name" required maxlength="40" autocomplete="name">
+      <label class="f" for="o-phone">WhatsApp number</label>
+      <input class="f" id="o-phone" name="phone" type="tel" inputmode="tel" placeholder="98XXXXXXXX" autocomplete="tel">
+      <label class="f" for="o-email">Email <span class="muted small">(WhatsApp or email, at least one)</span></label>
+      <input class="f" id="o-email" name="email" type="email" placeholder="you@example.com" autocomplete="email">
+      <label class="f" for="o-utr">12-digit UPI reference number (UTR)</label>
+      <input class="f mono" id="o-utr" name="utr" required inputmode="numeric" maxlength="16" placeholder="e.g. 412345678901" autocomplete="off">
+      <details class="small muted help"><summary>Where do I find it?</summary>
+        <ul>
+          <li><b>Google Pay:</b> open the payment → “UPI transaction ID”.</li>
+          <li><b>PhonePe:</b> History → the payment → “UTR”.</li>
+          <li><b>Paytm:</b> the payment → “UPI Ref No”.</li>
+          <li><b>BHIM / bank app:</b> transaction details → “RRN” or “UPI Ref No”.</li>
+        </ul>
+        It is always 12 digits. Not the order ID or the long ID starting with letters.
+      </details>
+      <label class="f" for="o-shot">Payment screenshot <span class="muted small">(optional, helps us confirm faster)</span></label>
+      <input class="f" id="o-shot" type="file" accept="image/*">
+      <input type="text" name="website" id="o-web" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+      <p style="margin-top:18px"><button class="btn gold block" id="o-send" type="submit">I have paid · Send details</button></p>
+      <div class="err" id="o-err" hidden></div>
+    </form>
+  </section>
+
   <section class="card how">
     <h2 style="font-size:22px">How it works</h2>
     <ol>
-      <li>Tap <b>Buy now</b> and pay on Razorpay. Enter your name and email there.</li>
-      <li>You come back to Paisa Stack and your ebook opens with your name and order number on it.</li>
-      <li>Lost the link? Open <a href="/store/thank-you/">this page</a> and enter the payment ID from your Razorpay receipt email.</li>
+      <li>Pay ₹199 by UPI to the QR code or UPI ID above.</li>
+      <li>Send your name, WhatsApp or email, and the 12-digit UPI reference number.</li>
+      <li>We match it with our bank app and approve it. Your ebook opens with your name and order number on it, and you get the link on WhatsApp or email.</li>
+      <li>Lost the link? Open <a href="/store/thank-you/">this page</a> and enter your UPI reference number.</li>
     </ol>
+    <p class="small muted">Paying by personal UPI means we confirm payments by hand, not automatically. If something goes wrong, write to us from the <a href="/contact.html">contact page</a> with your UPI reference number.</p>
   </section>
 </main>
 <script>
@@ -80,6 +146,57 @@ function pick(l){
 }
 document.querySelectorAll('#langs button').forEach(function(b){b.onclick=function(){pick(b.dataset.l)}});
 try{var s=localStorage.getItem('ps-ebook-lang');if(T[s])pick(s);else localStorage.setItem('ps-ebook-lang','gu')}catch(e){}
+
+// ---- UPI payment box ----
+(function(){
+  var box=document.getElementById('pay'),id=box.dataset.upiId,nm=box.dataset.upiName,amt=box.dataset.amount;
+  document.getElementById('upi-id').textContent=id;document.getElementById('upi-name').textContent=nm;
+  if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent))document.body.classList.add('mobile');
+  var q='pa='+encodeURIComponent(id)+'&pn='+encodeURIComponent(nm)+'&am='+amt+'.00&cu=INR&tn='+encodeURIComponent('Family Cyber Kavach ebook');
+  document.getElementById('upi-app').href='upi://pay?'+q;
+  document.getElementById('copy-upi').onclick=function(){
+    var b=this;function done(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)}
+    if(navigator.clipboard)navigator.clipboard.writeText(id).then(done,function(){prompt('UPI ID',id)});else prompt('UPI ID',id);
+  };
+})();
+
+// ---- order form ----
+(function(){
+  var f=document.getElementById('order'),err=document.getElementById('o-err'),btn=document.getElementById('o-send');
+  function v(id){return document.getElementById(id).value.trim()}
+  function fail(msg,el){err.hidden=false;err.textContent=msg;if(el)document.getElementById(el).focus();btn.disabled=false;btn.textContent='I have paid · Send details'}
+  // Shrink the screenshot in the browser (max 1280px, JPEG) so uploads stay small on mobile data.
+  function shrink(file){return new Promise(function(res,rej){
+    if(!file)return res('');
+    if(!/^image\//.test(file.type))return rej('type');
+    var img=new Image(),u=URL.createObjectURL(file);
+    img.onload=function(){var k=Math.min(1,1280/Math.max(img.width,img.height)),c=document.createElement('canvas');
+      c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',0.75))};
+    img.onerror=function(){rej('read')};img.src=u;
+  })}
+  f.onsubmit=function(e){
+    e.preventDefault();err.hidden=true;
+    var name=v('o-name'),phone=v('o-phone'),email=v('o-email'),utr=v('o-utr').replace(/[\s-]/g,'');
+    if(name.length<2)return fail('Please type your name.','o-name');
+    if(!phone&&!email)return fail('Please give your WhatsApp number or email, so we can send you the ebook link.','o-phone');
+    if(phone&&!/^(\+?91|0)?[6-9]\d{9}$/.test(phone.replace(/[\s-]/g,'')))return fail('Please check the WhatsApp number (10 digits).','o-phone');
+    if(email&&!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email))return fail('Please check the email address.','o-email');
+    if(!/^\d{12}$/.test(utr))return fail('The UPI reference number (UTR) has exactly 12 digits. See “Where do I find it?”.','o-utr');
+    btn.disabled=true;btn.textContent='Sending…';
+    var lang='';try{lang=localStorage.getItem('ps-ebook-lang')||''}catch(x){}
+    shrink(document.getElementById('o-shot').files[0]).catch(function(){return ''}).then(function(shot){
+      return fetch('/api/upi-order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,phone:phone,email:email,utr:utr,lang:lang,screenshot:shot,website:v('o-web')})});
+    }).then(function(r){return r.json().then(function(j){return{s:r.status,j:j}})}).then(function(res){
+      if(res.s===200){
+        try{localStorage.setItem('ps-upi-order',JSON.stringify({utr:utr,contact:phone||email}))}catch(x){}
+        location.href='/store/thank-you/';return;
+      }
+      var M={utr_used:'This UPI reference number was already used for another order. Please check the number, or contact us.',utr:'The UPI reference number (UTR) has exactly 12 digits.',phone:'Please check the WhatsApp number.',email:'Please check the email address.',contact:'Please give your WhatsApp number or email.',name:'Please type your name.',screenshot_too_big:'The screenshot is too big. Try again without it.',bad_screenshot:'That file is not a picture. Try again without it.'};
+      fail(M[res.j.error]||'Something went wrong. Please try again in a minute.');
+    }).catch(function(){fail('Network problem. Please try again.')});
+  };
+})();
 </script>
 </body>
 </html>

@@ -39,13 +39,14 @@ export default async (req) => {
   let lic;
   try { lic = readToken(token); } catch (e) { console.error(e); return page("Not available", "<h1>Reader is being set up</h1><p class=m>Please try again in a few minutes.</p>", 503); }
   if (!lic) {
-    return page("Link not valid", `<h1>This reading link is not valid</h1><p>Please open the link from your purchase email, or get it again on the <a href="/store/thank-you/">order page</a> with your Razorpay payment ID.</p>`, 403);
+    return page("Link not valid", `<h1>This reading link is not valid</h1><p>Please open the link from your purchase email, or get it again on the <a href="/store/thank-you/">order page</a> with your UPI reference number (UTR).</p>`, 403);
   }
 
   // Refunded orders lose access.
   try {
     const o = await (await orderStore()).get(lic.paymentId, { type: "json" });
     if (o?.revoked) return page("Access ended", "<h1>This order was refunded</h1><p class=m>So this reading link no longer works.</p>", 410);
+    if (lic.paymentId.startsWith("upi_") && o && o.status !== "approved") return page("Not available", "<h1>This order is not approved</h1><p class=m>Check your order status on the <a href=\"/store/thank-you/\">order page</a>.</p>", 403);
   } catch (e) { console.warn("ebook-read: order store not reachable", e); }
 
   const order = orderLabel(lic.paymentId);

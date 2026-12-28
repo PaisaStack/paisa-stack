@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Ebook orders | Paisa Stack admin</title>
+<link rel="stylesheet" href="../store.css">
+<style>
+.wrap{max-width:760px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.tabs button{font:600 14px var(--sans);border:1px solid var(--border);background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;color:var(--ink)}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.o{margin-top:12px}
+.o .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.o h3{font:700 19px var(--sans)}
+.badge{font:700 11px var(--mono);text-transform:uppercase;letter-spacing:.05em;padding:3px 8px;border-radius:999px}
+.badge.pending{background:#F3E6C4;color:#7A5410}.badge.approved{background:var(--teal-soft);color:var(--teal)}
+.badge.rejected,.badge.revoked{background:rgba(198,67,47,.1);color:var(--rose)}
+.utr{font:700 22px var(--mono);letter-spacing:.08em;margin:8px 0 2px}
+.meta{font-size:14px;color:var(--dim)}
+.meta b{color:var(--ink);font-weight:600}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.acts .btn{padding:10px 16px;font-size:15px}
+.btn.ok{background:var(--teal)}.btn.no{background:#fff;color:var(--rose);border:1px solid var(--rose)}.btn.lite{background:#fff;color:var(--ink);border:1px solid var(--border)}
+.link{margin-top:12px;padding:12px;border-radius:10px;background:var(--teal-soft)}
+.link input{width:100%;font:13px var(--mono);padding:8px;border:1px solid var(--border);border-radius:8px;margin:6px 0}
+.shot{max-width:100%;max-height:520px;margin-top:10px;border:1px solid var(--border);border-radius:10px;display:block}
+.err{color:var(--rose);font-size:14px;margin-top:10px}
+.tip{font-size:14px;background:#fff;border:1px dashed var(--border);border-radius:10px;padding:10px 14px;margin-top:10px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="nav"><div class="nav-in"><a class="brand" href="/"><span class="logo">₹</span>Paisa Stack</a><span class="muted small" style="margin-left:auto">Orders admin</span></div></header>
+<main class="wrap">
+  <div class="card" id="login">
+    <h1 style="font-size:24px">Ebook orders</h1>
+    <p class="muted">Enter the admin password (the <code>ORDERS_ADMIN_PASSWORD</code> you set in Netlify).</p>
+    <form id="lf">
+      <input class="f" id="pw" type="password" autocomplete="current-password" required>
+      <p style="margin-top:12px"><button class="btn block" type="submit">Open orders</button></p>
+      <div class="err" id="lerr" hidden></div>
+    </form>
+  </div>
+
+  <div id="app" hidden>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <h1 style="font-size:26px">Ebook orders</h1>
+      <span><button class="btn lite" id="refresh" type="button">Refresh</button> <button class="btn lite" id="logout" type="button">Log out</button></span>
+    </div>
+    <div class="tip"><b>How to approve:</b> open your bank or UPI app, find a ₹<span class="price">199</span> payment with the same <b>12-digit UPI reference number (UTR)</b>, then tap <b>Approve</b>. Only approve when you can see the money in your account: a screenshot alone can be fake.</div>
+    <div class="tabs" id="tabs">
+      <button type="button" data-s="pending" aria-pressed="true">Pending</button>
+      <button type="button" data-s="approved" aria-pressed="false">Approved</button>
+      <button type="button" data-s="rejected" aria-pressed="false">Rejected</button>
+      <button type="button" data-s="all" aria-pressed="false">All</button>
+    </div>
+    <div id="list"></div>
+    <div class="err" id="aerr" hidden></div>
+  </div>
+</main>
+<script>
+(function(){
+  var LANGS={gu:'Gujarati',hi:'Hindi',hinglish:'Hinglish',mr:'Marathi',ta:'Tamil',en:'English'};
+  var $=function(id){return document.getElementById(id)};
+  var pw='';try{pw=sessionStorage.getItem('ps-admin-pw')||''}catch(e){}
+  var orders=[],tab='pending',book='Family Cyber Kavach';
+
+  function api(method,body,qs){
+    return fetch('/api/upi-admin'+(qs||''),{method:method,headers:{'x-admin-password':pw,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined})
+      .then(function(r){if(r.status===401||r.status===503){logout(r.status===503?'The admin password is not set in Netlify yet (ORDERS_ADMIN_PASSWORD, at least 10 characters). Add it and redeploy.':'Wrong password.');throw 'auth'}return r});
+  }
+  function logout(msg){pw='';try{sessionStorage.removeItem('ps-admin-pw')}catch(e){}$('app').hidden=true;$('login').hidden=false;if(msg){$('lerr').hidden=false;$('lerr').textContent=msg}}
+  function load(){
+    $('aerr').hidden=true;
+    api('GET').then(function(r){return r.json()}).then(function(d){
+      try{sessionStorage.setItem('ps-admin-pw',pw)}catch(e){}
+      orders=d.orders||[];book=d.book||book;document.querySelectorAll('.price').forEach(function(e){e.textContent=d.price});
+      $('login').hidden=true;$('app').hidden=false;render();
+    }).catch(function(e){if(e!=='auth'){$('aerr').hidden=false;$('aerr').textContent='Could not load orders. Check your internet and tap Refresh.'}});
+  }
+  function when(t){return t?new Date(t).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):''}
+  function esc(s){var d=document.createElement('div');d.textContent=s==null?'':String(s);return d.innerHTML}
+  function msg(o){return 'Namaste '+o.name+', your payment of Rs '+o.amount+' is confirmed. Thank you! Read your ebook "'+book+'" here: '+o.link+'\n\nOrder #'+o.label+'. This link is only for you, please keep it safe. - Paisa Stack'}
+
+  function render(){
+    var counts={pending:0,approved:0,rejected:0,all:orders.length};
+    orders.forEach(function(o){if(o.status==='revoked')counts.rejected++;else counts[o.status]=(counts[o.status]||0)+1});
+    document.querySelectorAll('#tabs button').forEach(function(b){var s=b.dataset.s;b.setAttribute('aria-pressed',String(s===tab));b.textContent=s[0].toUpperCase()+s.slice(1)+' ('+(counts[s]||0)+')'});
+    var list=orders.filter(function(o){return tab==='all'||o.status===tab||(tab==='rejected'&&o.status==='revoked')});
+    if(tab==='pending')list.reverse(); // oldest waiting first
+    $('list').innerHTML=list.length?'':'<p class="muted" style="margin-top:16px">No orders here.</p>';
+    list.forEach(function(o){$('list').appendChild(card(o))});
+  }
+
+  function card(o){
+    var el=document.createElement('div');el.className='card o';
+    var contact=[o.phone?'WhatsApp <b>+'+esc(o.phone.slice(0,2))+' '+esc(o.phone.slice(2))+'</b>':'',o.email?'Email <b>'+esc(o.email)+'</b>':''].filter(Boolean).join(' · ');
+    el.innerHTML='<div class="top"><h3>'+esc(o.name)+'</h3><span class="badge '+esc(o.status)+'">'+esc(o.status)+'</span></div>'+
+      '<div class="meta">Order #'+esc(o.label)+' · ₹'+esc(o.amount)+' · '+esc(when(o.createdAt))+(o.lang?' · '+esc(LANGS[o.lang]||o.lang):'')+'</div>'+
+      '<div class="utr">UTR '+esc(o.utr)+'</div>'+
+      '<div class="meta">'+contact+'</div>'+
+      (o.note?'<div class="meta">Note: '+esc(o.note)+'</div>':'')+
+      '<div class="acts"></div><div class="slot"></div>';
+    var acts=el.querySelector('.acts'),slot=el.querySelector('.slot');
+    function btn(label,cls,fn){var b=document.createElement('button');b.type='button';b.className='btn '+cls;b.textContent=label;b.onclick=fn;acts.appendChild(b);return b}
+    function act(action,extra){
+      var body={id:o.id,action:action};for(var k in extra)body[k]=extra[k];
+      api('POST',body).then(function(r){return r.json()}).then(function(d){
+        if(!d.ok)throw 'x';
+        orders=orders.map(function(x){return x.id===o.id?d.order:x});
+        if(action==='approve'){tab='approved'}
+        render();
+      }).catch(function(e){if(e!=='auth'){$('aerr').hidden=false;$('aerr').textContent='That did not work. Tap Refresh and try again.'}});
+    }
+    if(o.hasScreenshot)btn('Screenshot','lite',function(){
+      var b=this;if(slot.querySelector('img'))return;b.disabled=true;
+      api('GET',null,'?screenshot='+encodeURIComponent(o.id)).then(function(r){return r.blob()}).then(function(bl){
+        var i=document.createElement('img');i.className='shot';i.alt='Payment screenshot';i.src=URL.createObjectURL(bl);slot.appendChild(i);
+      }).catch(function(){b.disabled=false});
+    });
+    if(o.status==='pending'){
+      btn('Approve · money received','ok',function(){if(confirm('Did you see ₹'+o.amount+' with UTR '+o.utr+' in your bank / UPI app?'))act('approve')});
+      btn('Reject','no',function(){var n=prompt('Reason shown to the buyer (optional):','Payment not found for this UTR.');if(n!==null)act('reject',{note:n})});
+    }
+    if(o.status==='approved'){
+      var box=document.createElement('div');box.className='link';
+      box.innerHTML='<b>Send the ebook link to the buyer</b>'+(o.emailed?' <span class="small muted">(already emailed automatically)</span>':'')+'<input readonly>';
+      box.querySelector('input').value=o.link;
+      var row=document.createElement('div');row.className='acts';
+      function a(label,cls,href){var x=document.createElement('a');x.className='btn '+cls;x.textContent=label;x.href=href;x.target='_blank';x.rel='noopener';row.appendChild(x)}
+      if(o.phone)a('Send on WhatsApp','ok','https://wa.me/'+o.phone+'?text='+encodeURIComponent(msg(o)));
+      if(o.email)a('Send email','lite','mailto:'+o.email+'?subject='+encodeURIComponent('Your ebook: '+book)+'&body='+encodeURIComponent(msg(o)));
+      var c=document.createElement('button');c.type='button';c.className='btn lite';c.textContent='Copy message';
+      c.onclick=function(){var t=msg(o);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){c.textContent='Copied'},function(){prompt('Copy this',t)})};
+      row.appendChild(c);box.appendChild(row);slot.appendChild(box);
+      btn('Refunded · turn link off','no',function(){if(confirm('Turn off this buyer\'s ebook link? Do this only after you refund the money.'))act('revoke')});
+    }
+    if(o.status==='rejected'||o.status==='revoked')btn('Move back to pending','lite',function(){act('reopen')});
+    return el;
+  }
+
+  document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){tab=b.dataset.s;render()}});
+  $('lf').onsubmit=function(e){e.preventDefault();$('lerr').hidden=true;pw=$('pw').value;load()};
+  $('refresh').onclick=load;$('logout').onclick=function(){logout('')};
+  if(pw)load();
+})();
+</script>
+</body>
+</html>

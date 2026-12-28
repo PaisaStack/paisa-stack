@@ -19,6 +19,7 @@
 select.f{width:100%;font:16px var(--sans);padding:12px 14px;border:1px solid rgba(18,32,61,.25);border-radius:9px;background:#fff}
 .err{color:var(--rose);font-size:14px;margin-top:10px}
 .spin{display:inline-block;width:22px;height:22px;border:3px solid var(--border);border-top-color:var(--teal);border-radius:50%;animation:r 1s linear infinite;vertical-align:middle;margin-right:8px}
+.tick.clock{background:#F3E6C4;font-size:30px}
 @keyframes r{to{transform:rotate(360deg)}}
 [hidden]{display:none!important}
 </style>
@@ -26,81 +27,109 @@ select.f{width:100%;font:16px var(--sans);padding:12px 14px;border:1px solid rgb
 <body>
 <header class="nav"><div class="nav-in"><a class="brand" href="/"><span class="logo">₹</span>Paisa Stack</a></div></header>
 <main class="wrap">
-  <!-- 1. Waiting for payment confirmation -->
-  <div class="card ok" id="wait" hidden><p><span class="spin"></span>Confirming your payment with Razorpay…</p></div>
+  <!-- 1. Loading -->
+  <div class="card ok" id="wait" hidden><p><span class="spin"></span>Checking your order…</p></div>
 
-  <!-- 2. Ready -->
+  <!-- 2. Waiting for the owner to confirm the UPI payment -->
+  <div class="card ok" id="pending" hidden>
+    <div class="tick clock">⏳</div>
+    <h1 style="font-size:26px;text-align:center">Details received</h1>
+    <p class="muted" style="text-align:center">Thank you, <span class="nm"></span>! We are matching your UPI payment with our bank app.</p>
+    <div class="rows">
+      <div><span>Order number</span><b class="od"></b></div>
+      <div><span>UPI reference (UTR)</span><b class="ut"></b></div>
+      <div><span>Status</span><span>Payment check in progress</span></div>
+    </div>
+    <p>This usually takes a few hours (9 AM to 10 PM). <b>Keep this page open, or come back to it later</b>: your ebook unlocks here as soon as it is confirmed. We also send the link to your WhatsApp or email.</p>
+    <p class="muted small">This page checks again every minute. Need help? Write to us from the <a href="/contact.html">contact page</a> with your UPI reference number.</p>
+  </div>
+
+  <!-- 3. Approved -->
   <div class="card ok" id="ready" hidden>
     <div class="tick">✓</div>
-    <h1 style="font-size:28px;text-align:center">Payment successful</h1>
-    <p class="muted" style="text-align:center">Thank you, <span id="nm"></span>! Your ebook is ready.</p>
+    <h1 style="font-size:28px;text-align:center">Payment confirmed</h1>
+    <p class="muted" style="text-align:center">Thank you, <span class="nm"></span>! Your ebook is ready.</p>
     <div class="rows">
-      <div><span>Order number</span><b id="od"></b></div>
+      <div><span>Order number</span><b class="od"></b></div>
       <div><span>Ebook</span><span id="bk"></span></div>
     </div>
     <label class="f" for="lang">Language</label>
     <select class="f" id="lang"></select>
     <p style="margin-top:16px"><a class="btn gold block" id="read" href="#">Open my ebook →</a></p>
-    <p class="muted small">This link is personal: it shows your name and order number. Bookmark it, or find it again in your email. You can switch language inside the ebook.</p>
+    <p class="muted small">This link is personal: it shows your name and order number. Bookmark it. You can switch language inside the ebook.</p>
   </div>
 
-  <!-- 3. Look up an order -->
+  <!-- 4. Not approved / refunded -->
+  <div class="card ok" id="stopped" hidden>
+    <h1 style="font-size:26px" id="st-h"></h1>
+    <p id="st-p"></p>
+    <p class="muted small">Order <b class="od"></b>. If you think this is a mistake, write to us from the <a href="/contact.html">contact page</a> with your UPI reference number and a screenshot of the payment.</p>
+  </div>
+
+  <!-- 5. Look up an order -->
   <div class="card ok" id="lookup" hidden>
-    <h1 style="font-size:26px">Get your ebook link</h1>
-    <p class="muted">Enter the <b>Payment ID</b> from your Razorpay receipt email or SMS. It starts with <code>pay_</code>.</p>
+    <h1 style="font-size:26px">Check your order</h1>
+    <p class="muted">Enter the <b>12-digit UPI reference number (UTR)</b> of your payment and the WhatsApp number or email you gave us.</p>
     <form id="f">
-      <label class="f" for="pid">Payment ID</label>
-      <input class="f" id="pid" required placeholder="pay_XXXXXXXXXXXXXX" autocomplete="off" spellcheck="false">
-      <label class="f" for="em">Email used for payment</label>
-      <input class="f" id="em" type="email" required placeholder="you@example.com">
-      <p style="margin-top:16px"><button class="btn block" type="submit">Get my ebook</button></p>
+      <label class="f" for="utr">UPI reference number (UTR)</label>
+      <input class="f" id="utr" required inputmode="numeric" maxlength="16" placeholder="412345678901" autocomplete="off" spellcheck="false">
+      <label class="f" for="ct">WhatsApp number or email</label>
+      <input class="f" id="ct" required placeholder="98XXXXXXXX or you@example.com">
+      <p style="margin-top:16px"><button class="btn block" type="submit">Check my order</button></p>
       <div class="err" id="err" hidden></div>
     </form>
-    <p class="muted small">Need help? Write to us from the <a href="/contact.html">contact page</a> with your payment ID.</p>
+    <p class="muted small">Not bought yet? <a href="/store/family-cyber-kavach/">Get Family Cyber Kavach</a>.</p>
   </div>
 </main>
 <script>
 (function(){
   var LANGS={gu:'ગુજરાતી (Gujarati)',hi:'हिंदी (Hindi)',hinglish:'Hinglish',mr:'मराठी (Marathi)',ta:'தமிழ் (Tamil)',en:'English'};
   var $=function(id){return document.getElementById(id)};
-  var q=new URLSearchParams(location.search);
-  // Razorpay adds the payment id when it sends the buyer back here.
-  var pid=q.get('razorpay_payment_id')||q.get('payment_id')||'';
+  var all=function(c,t){document.querySelectorAll(c).forEach(function(e){e.textContent=t})};
   var prefLang='';try{prefLang=localStorage.getItem('ps-ebook-lang')||''}catch(e){}
-  // Do not keep the payment id in the address bar / history.
-  if(pid){try{history.replaceState(null,'',location.pathname)}catch(e){}}
+  var saved=null;try{saved=JSON.parse(localStorage.getItem('ps-upi-order')||'null')}catch(e){}
+  var timer=null;
 
-  function show(id){['wait','ready','lookup'].forEach(function(x){$(x).hidden=(x!==id)})}
+  function show(id){['wait','pending','ready','stopped','lookup'].forEach(function(x){$(x).hidden=(x!==id)})}
 
-  function claim(paymentId,email,tries){
-    show('wait');
-    fetch('/api/ebook-claim',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({paymentId:paymentId,email:email,lang:prefLang})})
+  function check(utr,contact,quiet){
+    if(!quiet)show('wait');
+    fetch('/api/upi-status',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({utr:utr,contact:contact,lang:prefLang})})
       .then(function(r){return r.json().then(function(j){return {s:r.status,j:j}})})
       .then(function(res){
-        if(res.s===200)return ready(res.j);
-        if(res.s===404&&tries>0)return setTimeout(function(){claim(paymentId,email,tries-1)},5000);
-        show('lookup');$('pid').value=paymentId;$('err').hidden=false;
-        $('err').textContent=res.s===410?'This order was refunded, so the ebook link is no longer active.'
-          :res.s===400?'That does not look like a Razorpay payment ID. It starts with pay_.'
-          :'We could not find this payment yet. If you paid just now, wait a minute and try again. Still stuck? Contact us with your payment ID.';
+        if(res.s!==200){
+          if(quiet)return;
+          show('lookup');$('utr').value=utr;$('ct').value=contact;$('err').hidden=false;
+          $('err').textContent=res.s===400?'The UPI reference number (UTR) has exactly 12 digits.'
+            :'We could not find an order with this UPI reference number and contact. Please check both, or send your details again from the ebook page.';
+          return;
+        }
+        try{localStorage.setItem('ps-upi-order',JSON.stringify({utr:utr,contact:contact}))}catch(e){}
+        var d=res.j;all('.nm',d.name);all('.od','#'+d.order);all('.ut',utr);
+        clearTimeout(timer);
+        if(d.status==='pending'){show('pending');timer=setTimeout(function(){check(utr,contact,true)},60000);return}
+        if(d.status==='approved')return ready(d);
+        $('st-h').textContent=d.status==='revoked'?'This order was refunded':'We could not confirm this payment';
+        $('st-p').textContent=d.status==='revoked'?'So the ebook link is no longer active.'
+          :(d.note?d.note+' ':'')+'We did not find a matching ₹199 payment for this UPI reference number in our bank account.';
+        show('stopped');
       })
-      .catch(function(){show('lookup');$('err').hidden=false;$('err').textContent='Network problem. Please try again.'});
+      .catch(function(){if(!quiet){show('lookup');$('err').hidden=false;$('err').textContent='Network problem. Please try again.'}});
   }
 
   function ready(d){
-    $('nm').textContent=d.name;$('od').textContent='#'+d.order;$('bk').textContent=d.book;
+    $('bk').textContent=d.book;
     var langs=(d.readyLangs&&d.readyLangs.length)?d.readyLangs:Object.keys(LANGS);
     var sel=$('lang');sel.innerHTML='';
     langs.forEach(function(l){var o=document.createElement('option');o.value=l;o.textContent=LANGS[l]||l;sel.appendChild(o)});
-    var start=langs.indexOf(d.lang)>=0?d.lang:(langs.indexOf(prefLang)>=0?prefLang:langs[0]);
-    sel.value=start;
+    sel.value=langs.indexOf(d.lang)>=0?d.lang:(langs.indexOf(prefLang)>=0?prefLang:langs[0]);
     function setLink(){var u=new URL(d.link);u.searchParams.set('lang',sel.value);$('read').href=u.toString()}
     sel.onchange=setLink;setLink();
     show('ready');
   }
 
-  $('f').onsubmit=function(e){e.preventDefault();$('err').hidden=true;claim($('pid').value.trim(),$('em').value.trim(),0)};
-  if(pid)claim(pid,'',12);else show('lookup');
+  $('f').onsubmit=function(e){e.preventDefault();$('err').hidden=true;check($('utr').value.replace(/[\s-]/g,''),$('ct').value.trim(),false)};
+  if(saved&&saved.utr&&saved.contact)check(saved.utr,saved.contact,false);else show('lookup');
 })();
 </script>
 </body>
